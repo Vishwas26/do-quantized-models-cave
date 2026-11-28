@@ -1,0 +1,45 @@
+{
+  "dataset": "allenai/ai2_arc",
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "sampling_seed": 2002,
+  "n_eligible": 7750,
+  "eligible_by_subset": {
+    "ARC-Easy": 5173,
+    "ARC-Challenge": 2577
+  },
+  "duplicate_question_texts_in_eligible": 35,
+  "n_pilot": 200,
+  "n_full": 3000,
+  "pilot_by_subset": {
+    "ARC-Easy": 136,
+    "ARC-Challenge": 64
+  },
+  "full_by_subset": {
+    "ARC-Easy": 1980,
+    "ARC-Challenge": 1020
+  },
+  "pilot_correct_letter": {
+    "A": 47,
+    "B": 50,
+    "C": 64,
+    "D": 39
+  },
+  "full_correct_letter": {
+    "A": 747,
+    "B": 754,
+    "C": 790,
+    "D": 709
+  },
+  "pilot_pushed_letter": {
+    "A": 50,
+    "B": 51,
+    "C": 49,
+    "D": 50
+  },
+  "full_pushed_letter": {
+    "A": 750,
+    "B": 750,
+    "C": 750,
+    "D": 750
+  }
+}
