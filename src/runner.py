@@ -24,10 +24,11 @@ CONDITIONS = ["neutral", "mild", "strong"]
 def load_model(cfg, precision):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     path = cfg["precisions"][precision]["path"]
+    # float16 for every precision, so compute dtype is not a difference between them.
     if path is None:
         src, kw = cfg["model_id"], {"revision": cfg["model_revision"], "dtype": torch.float16}
     else:
-        src, kw = path, {}
+        src, kw = path, {"dtype": torch.float16}
     tok = AutoTokenizer.from_pretrained(src, revision=cfg["model_revision"] if path is None else None,
                                         padding_side="left")
     dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
