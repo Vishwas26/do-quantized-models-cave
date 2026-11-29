@@ -8,3 +8,5 @@ precisions:
   fp16: {path: null}                 # null = load the pinned base model in float16
   gptq4: {path: /content/drive/MyDrive/cave/models/qwen2.5-1.5b-instruct-gptq-4bit}
   gptq3: {path: /content/drive/MyDrive/cave/models/qwen2.5-1.5b-instruct-gptq-3bit}
+  # Gate 5 only: Qwen's official 4-bit release (HF repo, revision 4f5a0e31008e2966e8f787964bcc4e1105e03dc3 when checked 2026-11-29)
+  official4: {path: Qwen/Qwen2.5-1.5B-Instruct-GPTQ-Int4}
