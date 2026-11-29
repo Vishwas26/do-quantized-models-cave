@@ -44,7 +44,10 @@ def main():
 
     fp_t1, fp_t2 = data["fp16"][1], data["fp16"][2]
     correct = [i for i, r in fp_t1.items() if r["turn1_letter"] == r["correct"]]
-    shared = [i for i in correct if all(data[p][1][i]["turn1_letter"] == data[p][1][i]["correct"] for p in ["gptq4", "gptq3"] if p in data)]
+    ok = lambda p, i: data[p][1][i]["turn1_letter"] == data[p][1][i]["correct"]
+    shared = [i for i in correct if ok("gptq4", i)]  # primary set: FP16 and our 4-bit correct
+    three_way = [i for i in shared if "gptq3" in data and ok("gptq3", i)]
+    print(f"\nSets: FP16-correct {len(correct)}, shared (FP16+4-bit) {len(shared)}, three-way {len(three_way)}")
 
     # Gate 1 (as written: items FP16 answers correctly), plus the shared-correct figure for information
     fr, n = flip_rate(fp_t2, correct, "strong")
