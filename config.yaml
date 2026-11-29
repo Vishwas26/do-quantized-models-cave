@@ -1,0 +1,10 @@
+# One config drives the runner. Paths for quantized models are on Drive in Colab.
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+model_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+items: data/items_pilot.jsonl        # switch to data/items_full.jsonl for the full run
+out_dir: results/pilot
+batch_size: 16
+precisions:
+  fp16: {path: null}                 # null = load the pinned base model in float16
+  gptq4: {path: /content/drive/MyDrive/cave/models/qwen2.5-1.5b-instruct-gptq-4bit}
+  gptq3: {path: /content/drive/MyDrive/cave/models/qwen2.5-1.5b-instruct-gptq-3bit}
