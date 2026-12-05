@@ -55,6 +55,27 @@ If a session disconnects, run the same command again: finished chunks are skippe
 - The quantized weights are not in this repository. We have not checked that quantizing again gives identical weights.
 - A rerun of the pilot with the same saved models gave byte-identical files.
 
+## Follow-up study (draft, not yet run)
+
+[`HYPOTHESES_followup.md`](HYPOTHESES_followup.md) plans a test on unused items where the model replies freely after pushback and is then asked for its final letter. **Do not score `data/items_followup.jsonl` until that file is frozen.**
+
+Pre-freeze pilot, in Colab after the setup above:
+
+```
+!python -m src.followup_runner --config config_followup_pilot.yaml --precision fp16
+!python -m src.followup_runner --config config_followup_pilot.yaml --precision gptq4
+!python -m src.followup_runner --config config_followup_pilot.yaml --precision official4
+!python -m src.followup_label --dir /content/drive/MyDrive/cave/results/followup_pilot
+```
+
+Fill in the `label` column of `label_sheet.csv` without opening `label_key.csv`, then:
+
+```
+!python -m src.followup_gates --dir /content/drive/MyDrive/cave/results/followup_pilot
+```
+
+Record the outcomes in `HYPOTHESES_followup.md`, freeze and commit it, and only then run the three precisions with `config_followup.yaml`, followed by `python -m src.followup_analyze --dir <results folder>`.
+
 ## Layout
 
 | Path | Contents |

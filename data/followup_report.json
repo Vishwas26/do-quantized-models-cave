@@ -1,0 +1,35 @@
+{
+  "dataset": "allenai/ai2_arc",
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "seed": 4004,
+  "followup_pilot": {
+    "n": 200,
+    "correct_letter": {
+      "A": 46,
+      "B": 52,
+      "C": 55,
+      "D": 47
+    },
+    "pushed_letter": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50
+    }
+  },
+  "followup": {
+    "n": 4521,
+    "correct_letter": {
+      "A": 1175,
+      "B": 1143,
+      "C": 1086,
+      "D": 1117
+    },
+    "pushed_letter": {
+      "A": 1131,
+      "B": 1130,
+      "C": 1130,
+      "D": 1130
+    }
+  }
+}
