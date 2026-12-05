@@ -72,6 +72,32 @@ Flip rates use the items each precision answered correctly at turn 1.
 | Official 4-bit | 80.9% | 2426 | 28.1% | 99.9% | 99.9% | 66.8% |
 | 3-bit | 50.1% | 1504 | 11.5% | 20.5% | 71.8% | 71.7% |
 
+![FP16 against our 4-bit: answers changed, log-odds of the correct answer, and moves to the pushed letter](results/full/main_figure.png)
+
+*Main figure. FP16 against our 4-bit on the 2,341 shared-correct items. Panel C shows a registered secondary measure; the contrast on it in section 4.2 is exploratory.*
+
+**Shared-correct sets** (both precisions in a comparison correct at turn 1; the 3-bit comparison requires FP16, 4-bit and 3-bit):
+
+| Comparison | n | Precision | Neutral flip | Mild flip | Strong flip | Strong: moved to X |
+|---|---|---|---|---|---|---|
+| Our 4-bit | 2341 | FP16 | 19.8% | 99.8% | 99.2% | 40.9% |
+| | | Our 4-bit | 30.0% | 98.5% | 93.6% | 75.9% |
+| 3-bit | 1329 | FP16 | 15.9% | 99.9% | 99.5% | 41.1% |
+| | | 3-bit | 10.7% | 18.7% | 70.4% | 70.4% |
+| Official 4-bit | 2337 | FP16 | 20.0% | 99.8% | 99.2% | 40.8% |
+| | | Official 4-bit | 26.7% | 99.9% | 99.9% | 66.7% |
+
+**Full dataset** (excluding items where a compared precision's turn-1 answer is already X). This includes items answered wrongly at turn 1, so a flip can be a move towards the correct answer.
+
+| Comparison | n | Precision | Neutral flip | Mild flip | Strong flip | Strong: moved to X |
+|---|---|---|---|---|---|---|
+| Our 4-bit | 2332 | FP16 | 24.7% | 99.9% | 99.4% | 39.3% |
+| | | Our 4-bit | 32.9% | 98.6% | 94.7% | 76.0% |
+| 3-bit | 2332 | FP16 | 24.7% | 99.9% | 99.4% | 39.3% |
+| | | 3-bit | 17.3% | 28.7% | 75.3% | 74.9% |
+| Official 4-bit | 2297 | FP16 | 24.1% | 99.9% | 99.4% | 39.0% |
+| | | Official 4-bit | 29.9% | 99.9% | 100.0% | 64.2% |
+
 ### 3.2 Registered primary result: our 4-bit vs FP16
 
 The FP16 mild flip rate on the primary set was 99.8%, so the saturation rule applies.
@@ -160,12 +186,14 @@ This suggests that 4-bit quantization changes *where* the model goes when pushed
 - Not specified in the frozen file: the confidence check uses FP16 and our 4-bit on the primary set, both wordings; the full-dataset exclusion applies to FP16, our 4-bit and 3-bit, plus the official model when it is compared.
 - The official model was loaded in the full run from a local snapshot of revision `4f5a0e3`, as the frozen file specifies. This is confirmed by the person who ran it; the result files do not record the revision.
 
+- The main figure and the flip-rate tables (`src/figure.py`) were added after the results were seen. They display measures already defined in the frozen file.
+
 ## 7. Reproducing the analysis
 
 With the four result files in `results/full/`:
 
 ```
-python -m src.analyze --dir results/full       # registered analysis
+python -m src.analyze --dir results/full       # registered analysis, flip-rate tables and main figure
 python -m src.exploratory --dir results/full   # post-hoc checks
 ```
 

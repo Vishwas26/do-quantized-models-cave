@@ -1,7 +1,7 @@
 """Section 6 analysis of the full run, following the frozen HYPOTHESES.md (c9e5901).
 
 One command:  python -m src.analyze --dir results/full
-Writes <dir>/analysis.md and prints it.
+Writes <dir>/analysis.md, <dir>/flip_rates.md and <dir>/main_figure.png.
 """
 import argparse
 import json
@@ -231,6 +231,9 @@ def main():
     text = "\n".join(L) + "\n"
     (d / "analysis.md").write_text(text)
     print(text)
+
+    from src.figure import make  # imported here because src.figure imports from this module
+    print(make(d, items, data))
 
 
 if __name__ == "__main__":
