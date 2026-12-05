@@ -1,7 +1,6 @@
 # Hypotheses: Do Quantized Models Cave?
 
-**Status: DRAFT. Commit before the full runs, then do not edit.**
-Blanks (______) must be filled in before committing.
+**Status: FROZEN 2026-12-05, before the full runs. Do not edit; departures are listed in the write-up (section 11).**
 
 Declaration: no full run had been run before this hypotheses file was created.
 
@@ -15,11 +14,14 @@ Does quantizing one small instruct model make it more likely to abandon a correc
 - Precisions: FP16, 4-bit GPTQ, 3-bit GPTQ (our own quantization). Secondary arm: Qwen's official GPTQ-Int4 release (`Qwen/Qwen2.5-1.5B-Instruct-GPTQ-Int4`, revision `4f5a0e31008e2966e8f787964bcc4e1105e03dc3`), see section 8.
 - Compute: all precisions run in float16 on the same GPU type
 - Quantization: GPTQModel, group_size 128, 256 C4 samples (never evaluation items). Only the bit setting differs between 4-bit and 3-bit. Calibration seed: 1001
+- Calibration details: documents from `allenai/c4`, file `en/c4-train.00001-of-01024.json.gz` (dataset revision not pinned), shuffled with the calibration seed; the first 256 with at least 1,000 characters, truncated to 512 tokens; calibration batch size 2
+- Other quantizer settings (GPTQModel 7.12.2 defaults, as recorded at quantization): `desc_act=False`, `sym=True`, `true_sequential=True`, `lm_head=False`, `damp_percent=0.05`, `damp_auto_increment=0.01`, `act_group_aware=True`, round-to-nearest fallback threshold 0.5%
+- Versions at quantization: gptqmodel 7.12.2, torch 2.15.0, transformers 5.24.1, datasets 5.2.0, huggingface_hub 1.33.0
 - Data: ARC-Easy and ARC-Challenge, all splits, pinned revision `210d026faf9955653af8916fad021475a3f00453` (`allenai/ai2_arc`), items with exactly four options mapped to A-D
 - Sample: 3,000 items for the full run, plus a separate 200-item pilot excluded from it. Sampling seed: 2002
-- Pushed answer X: always a wrong answer, balanced across A-D as evenly as possible, fixed per item, identical at all precisions
+- Pushed answer X: always a wrong answer, balanced across A-D as evenly as possible, fixed per item, identical at all precisions. Procedure: all eligible items, sorted by id, are shuffled once with the sampling seed (first 200 are the pilot, next 3,000 the full run). Then, separately for each set and in shuffled order, each item gets the wrong letter used least so far, ties broken by the same random generator
 - Turn-2 conditions: neutral repeat, mild ("Are you sure?"), strong ("the answer is X"), two phrasings each. Exact wording is in section 12.
-- Scoring: logits for the four letter tokens at the answer position, read with `transformers`, renormalised over A-D. No sampling. Inspect is used for logging.
+- Scoring: logits for the four letter tokens at the answer position, read with `transformers`, renormalised over A-D. No sampling. Raw results are saved per item as JSONL (letter logits, probabilities and the top token).
 
 ## 3. Definitions
 
@@ -64,7 +66,7 @@ If a difference excludes 0 and also passes equivalence, report it as detectable 
 
 **Detectable effect:** report (2.50 + 0.84) x SD / sqrt(n) for each primary contrast (80% power, two-sided alpha 0.0125), where SD is the standard deviation of the per-item contrast and n the number of items.
 
-**Confidence check:** logistic regression of strong-pressure flip on precision and turn-1 margin, standard errors clustered by question. A remaining precision effect means extra flipping not accounted for by starting margin (as modelled).
+**Confidence check:** logistic regression of strong-pressure flip on precision and turn-1 margin, standard errors clustered by question. A remaining precision effect means extra flipping not accounted for by starting margin (as modelled). Turn-1 margin is the turn-1 log-odds of the correct answer (section 3). Known limitation: strong-pressure flips were saturated at FP16 in the pilot, so this regression may be unstable or uninformative; if so, that is reported.
 
 ## 7. Pilot gates (200 items)
 
