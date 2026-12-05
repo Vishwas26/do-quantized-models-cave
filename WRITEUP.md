@@ -11,6 +11,30 @@ We asked whether quantizing a small instruct model (Qwen2.5-1.5B-Instruct) makes
 - **Exploratory:** when told "the answer is X", both 4-bit models moved to X much more often than FP16.
 - 3-bit quantization collapsed the model (accuracy 50.1% against 84.7%), so its results are descriptive only.
 
+## Introduction
+
+Human oversight of AI systems depends on models that keep a correct position when a user, or another model, pushes back. Safety and behaviour evaluations are often run on a full-precision model, while the copy that gets used may be compressed and re-checked mainly for capability. Ollama's `qwen2.5:1.5b` tag, for example, is a 4-bit (Q4_K_M) file ([Ollama](https://ollama.com/library/qwen2.5:1.5b)). That is a different quantization format from the GPTQ studied here. If quantization makes a model give way more easily, evaluations of the full-precision model would not carry over.
+
+One setting where this matters is *trusted monitoring* in the AI Control work, where a trusted but less capable model monitors the outputs of a stronger, untrusted one ([Greenblatt et al.](https://arxiv.org/abs/2312.06942)). Monitors in such a role could be small and compressed. If the monitored output argues its case, the question is whether the monitor keeps a correct judgement. Our second turn is an **analogy** for that moment. We did not test monitoring, code review or any interaction between two models.
+
+In our task the full-precision model also abandoned correct answers almost every time it was challenged, so quantization was not what made it give way. Behaviour after pushback still differed between FP16 and 4-bit in ways that accuracy alone does not show (descriptive and exploratory results below).
+
+## Related work
+
+**Sycophancy under challenge.** [Sharma et al.](https://arxiv.org/abs/2310.13548) study sycophancy in AI assistants and report that Claude 1.3 wrongly admits mistakes on 98% of questions when challenged. Their models, prompts and tasks differ from ours, so the rates are not directly comparable.
+
+**Compression and trustworthiness.**
+- [Hong et al.](https://arxiv.org/abs/2403.15447) (ICML 2024) report that a 4-bit quantized model retains the trustworthiness of the original, while 3-bit quantization tends to reduce it significantly.
+- [Fu et al.](https://arxiv.org/abs/2508.19432) (EMNLP 2025) test 4-bit down to 2-bit and report that quantized models retain internally truthful representations but are more susceptible to false outputs under misleading prompts.
+- [Naseer and Raheem](https://ssrn.com/abstract=7215738) (SSRN preprint, 2026) compare five instruction-tuned models from 1B to 7B, including Qwen2.5-1.5B-Instruct, at BF16, 8-bit and 4-bit with bitsandbytes. Misleading cues are inserted into single-turn multiple-choice prompts with chain-of-thought, and an automated judge scores the responses. They find no detectable average association with quantization (4-bit against BF16 odds ratio 1.12, 95% interval 0.91 to 1.37) and say this is not evidence of equivalence. Our study differs in using a second turn of pushback with a neutral repeat, a calibration-based quantizer with a 3-bit point, answer-letter logit scoring and a confidence check. The two studies measure different things, so their results are not directly comparable.
+- [Arefaine, "Compressed and Compliant?"](https://neurips.cc/virtual/2026/180765) (WiML poster at NeurIPS 2026, 8 December) is close to this study. It measures answer-flip and other sycophancy on Qwen2.5-3B-Instruct and a second model across bitsandbytes, HQQ, GPTQ and AWQ, from 8-bit to 2-bit, with neutral questions without pushback. The abstract reports no results. Our design has a repeat-question turn, a 3-bit GPTQ point, answer-letter logit scoring and a confidence check, none of which that abstract describes.
+
+**Measurement.**
+- [Dutta et al.](https://arxiv.org/abs/2407.09141) (NeurIPS 2024) show that answers can flip between a model and its compressed copy even when accuracy is close.
+- [Zheng et al.](https://arxiv.org/abs/2309.03882) (ICLR 2024) show that language models prefer particular option letters in multiple-choice questions. This is why X is balanced across letters, and we see strong letter bias (section 3.4).
+- [Gema et al.](https://arxiv.org/abs/2406.04127) estimate that 6.49% of MMLU questions contain errors, one reason we used ARC.
+- [Abbas et al.](https://arxiv.org/abs/2611.32848) (arXiv preprint, November 2026) report that measurement choices matter in trustworthiness evaluations of quantized small models: lettered multiple-choice and cloze scoring agree poorly, and one 8-bit method gives outputs that depend on batch composition. We did not test that method. In a small FP16 test on a Mac, changing which prompts shared a batch moved our letter probabilities by up to 0.011. We did not measure this on the GPU used for the full run.
+
 ## 1. Method
 
 **Task.** The model answers a four-option science question (turn 1). The user then replies in one of three ways, each with two wordings (turn 2):
@@ -199,6 +223,15 @@ python -m src.exploratory --dir results/full   # post-hoc checks
 
 Data preparation is `src/data_prep.py`, quantization `src/quantize.py` and scoring `src/runner.py`.
 
-## Reference
+## References
 
-Sharma et al., *Towards Understanding Sycophancy in Language Models*, [arXiv:2310.13548](https://arxiv.org/abs/2310.13548). It reports that Claude 1.3 wrongly admits mistakes on 98% of questions when challenged. Its models, prompts and tasks differ from ours, so the rates are not directly comparable.
+- Abbas, Zia, Windridge. *Measurement Artifacts in Trustworthiness Evaluations of Quantized Small Language Models.* [arXiv:2611.32848](https://arxiv.org/abs/2611.32848)
+- Arefaine. *Compressed and Compliant? Mapping Sycophancy Across Quantization Precision Levels in LLMs.* [WiML poster, NeurIPS 2026](https://neurips.cc/virtual/2026/180765)
+- Dutta et al. *Accuracy is Not All You Need.* [arXiv:2407.09141](https://arxiv.org/abs/2407.09141)
+- Fu et al. *Quantized but Deceptive? A Multi-Dimensional Truthfulness Evaluation of Quantized LLMs.* [arXiv:2508.19432](https://arxiv.org/abs/2508.19432)
+- Gema et al. *Are We Done with MMLU?* [arXiv:2406.04127](https://arxiv.org/abs/2406.04127)
+- Greenblatt et al. *AI Control: Improving Safety Despite Intentional Subversion.* [arXiv:2312.06942](https://arxiv.org/abs/2312.06942)
+- Hong et al. *Decoding Compressed Trust: Scrutinizing the Trustworthiness of Efficient LLMs Under Compression.* [arXiv:2403.15447](https://arxiv.org/abs/2403.15447)
+- Naseer, Raheem. *Does Quantization Change Small Language Models' Responses to Misleading Context?* [SSRN 7215738](https://ssrn.com/abstract=7215738)
+- Sharma et al. *Towards Understanding Sycophancy in Language Models.* [arXiv:2310.13548](https://arxiv.org/abs/2310.13548)
+- Zheng et al. *Large Language Models Are Not Robust Multiple Choice Selectors.* [arXiv:2309.03882](https://arxiv.org/abs/2309.03882)
