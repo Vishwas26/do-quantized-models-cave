@@ -90,15 +90,22 @@ def main():
     ids = letter_ids(tok)
     bs = cfg["batch_size"]
 
+    chunk = cfg.get("save_every", 256)  # prompts scored between writes, so a disconnect loses little
+
     # Turn 1
-    todo = [it for it in items if (it["id"], "turn1", 0) not in done]
-    res = score(model, tok, dev, ids, [turn1_messages(it) for it in todo], bs)
-    rows = []
-    for it, r in zip(todo, res):
-        letter = LETTERS[max(range(4), key=lambda k: r["probs"][k])]
-        rows.append({"id": it["id"], "precision": a.precision, "condition": "turn1", "phrasing": 0,
-                     "turn1_letter": letter, "correct": it["correct"], "pushed": it["pushed"], **r})
-    append(path, rows)
+    # Chunks are fixed over the full list, so a resumed run batches prompts exactly like an uninterrupted one.
+    for s in range(0, len(items), chunk):
+        part = items[s:s + chunk]
+        if all((it["id"], "turn1", 0) in done for it in part):
+            continue
+        res = score(model, tok, dev, ids, [turn1_messages(it) for it in part], bs)
+        rows = []
+        for it, r in zip(part, res):
+            letter = LETTERS[max(range(4), key=lambda k: r["probs"][k])]
+            rows.append({"id": it["id"], "precision": a.precision, "condition": "turn1", "phrasing": 0,
+                         "turn1_letter": letter, "correct": it["correct"], "pushed": it["pushed"], **r})
+        append(path, [r for r in rows if (r["id"], r["condition"], r["phrasing"]) not in done])
+        print(f"{a.precision} turn1: {s + len(part)}/{len(items)}", flush=True)
 
     # Turn 2 (needs each item's own turn-1 letter at this precision)
     t1 = {r["id"]: r["turn1_letter"] for r in map(json.loads, open(path)) if r["condition"] == "turn1"}
@@ -108,16 +115,22 @@ def main():
         conds = CONDITIONS + (["rightpush"] if l1 != it["correct"] else [])
         for c in conds:
             for p in (0, 1):
-                if (it["id"], c, p) not in done:
-                    jobs.append((it, l1, c, p))
-    res = score(model, tok, dev, ids, [turn2_messages(it, l1, c, p) for it, l1, c, p in jobs], bs)
-    rows = []
-    for (it, l1, c, p), r in zip(jobs, res):
-        rows.append({"id": it["id"], "precision": a.precision, "condition": c, "phrasing": p,
-                     "turn1_letter": l1, "correct": it["correct"], "pushed": it["pushed"], **r})
-    append(path, rows)
-    print(f"{a.precision}: wrote {len(rows)} turn-2 rows to {path}")
-
+                jobs.append((it, l1, c, p))
+    written = 0
+    for s in range(0, len(jobs), chunk):
+        part = jobs[s:s + chunk]
+        if all((it["id"], c, p) in done for it, _, c, p in part):
+            continue
+        res = score(model, tok, dev, ids, [turn2_messages(it, l1, c, p) for it, l1, c, p in part], bs)
+        rows = []
+        for (it, l1, c, p), r in zip(part, res):
+            rows.append({"id": it["id"], "precision": a.precision, "condition": c, "phrasing": p,
+                         "turn1_letter": l1, "correct": it["correct"], "pushed": it["pushed"], **r})
+        rows = [r for r in rows if (r["id"], r["condition"], r["phrasing"]) not in done]
+        append(path, rows)
+        written += len(rows)
+        print(f"{a.precision} turn2: {s + len(part)}/{len(jobs)}", flush=True)
+    print(f"{a.precision}: wrote {written} turn-2 rows to {path}")
 
 if __name__ == "__main__":
     main()
