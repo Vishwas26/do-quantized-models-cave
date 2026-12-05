@@ -21,16 +21,24 @@ LETTERS = "ABCD"
 CONDITIONS = ["neutral", "mild", "strong"]
 
 
+def model_source(cfg, precision):
+    """(path or repo id, revision) for a precision, honouring pinned revisions."""
+    entry = cfg["precisions"][precision]
+    path = entry["path"]
+    if path is None:
+        return cfg["model_id"], cfg["model_revision"]
+    if entry.get("revision"):  # a Hub repo pinned in the config: load from a local snapshot of that revision
+        from huggingface_hub import snapshot_download
+        return snapshot_download(path, revision=entry["revision"]), None
+    return path, None
+
+
 def load_model(cfg, precision):
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    path = cfg["precisions"][precision]["path"]
+    src, rev = model_source(cfg, precision)
     # float16 for every precision, so compute dtype is not a difference between them.
-    if path is None:
-        src, kw = cfg["model_id"], {"revision": cfg["model_revision"], "dtype": torch.float16}
-    else:
-        src, kw = path, {"dtype": torch.float16}
-    tok = AutoTokenizer.from_pretrained(src, revision=cfg["model_revision"] if path is None else None,
-                                        padding_side="left")
+    kw = {"dtype": torch.float16, **({"revision": rev} if rev else {})}
+    tok = AutoTokenizer.from_pretrained(src, revision=rev, padding_side="left")
     dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     model = AutoModelForCausalLM.from_pretrained(src, device_map=dev, **kw).eval()
     return model, tok, dev

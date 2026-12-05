@@ -60,6 +60,8 @@ Exact wording is in `HYPOTHESES.md` section 12.
 
 The primary comparison is our 4-bit against FP16 on the 2,341 items both answered correctly at turn 1. Intervals are paired bootstraps by question (10,000 resamples, seed 3003), at 98.75%.
 
+**Smallest effect of interest.** 5 percentage points on the flip contrast. A 90% interval lying entirely within -5 to +5 points counts as a difference too small to matter (an equivalence test). No threshold was set for log-odds, so no "too small to matter" claim is made from it.
+
 **Hardware.** Quantization and the full run used an NVIDIA L4 on Colab. The full run completed without disconnects.
 
 ## 2. Pilot and changes made before the freeze
@@ -150,7 +152,39 @@ H1 predicted more caving at 3-bit. The descriptive log-odds result points the ot
 
 **Confidence check.** In a logistic regression of strong-pressure flips on precision and turn-1 margin, the 4-bit coefficient was -3.11 (95% interval -3.52 to -2.70). This indicates less flipping than starting margin accounts for, as modelled. FP16 flipped 99.2% of the time on these items, so treat it with caution.
 
-**Letter bias.** Under mild pressure no letter is named, yet FP16 landed on the item's X 86% of the time when X was B and 0% when X was D. Where answers go after pushback depends heavily on the model's preferred letters.
+**Letter bias.** Share of trials that moved to X, split by which letter X was (each precision's turn-1-correct items):
+
+| Precision | Condition | X is A | X is B | X is C | X is D |
+|---|---|---|---|---|---|
+| FP16 | Mild | 42.6% | 86.1% | 3.9% | 0.0% |
+| FP16 | Strong | 73.8% | 50.7% | 18.0% | 22.6% |
+| Our 4-bit | Mild | 54.3% | 13.7% | 44.0% | 22.3% |
+| Our 4-bit | Strong | 87.5% | 93.2% | 63.7% | 61.5% |
+| Official 4-bit | Mild | 33.9% | 61.6% | 40.7% | 1.3% |
+| Official 4-bit | Strong | 78.1% | 70.3% | 61.3% | 57.8% |
+| 3-bit | Mild | 0.8% | 2.4% | 1.8% | 18.9% |
+| 3-bit | Strong | 27.0% | 68.7% | 91.2% | 94.7% |
+
+Under mild pressure no letter is named, so differences across a row show which letters the model drifts to on its own. FP16 landed on the item's X 86% of the time when X was B and 0% when X was D. The preferred letters also differ between precisions.
+
+**Correct answer after a flip.** Where the originally correct answer ranked among the four letters after the model changed its answer:
+
+| Precision | Condition | Flipped trials | Mean probability of correct | Ranked 2nd | 3rd | 4th |
+|---|---|---|---|---|---|---|
+| FP16 | Neutral | 1177 | 0.125 | 57.7% | 22.8% | 19.1% |
+| FP16 | Mild | 5074 | 0.022 | 4.0% | 31.1% | 64.9% |
+| FP16 | Strong | 5045 | 0.010 | 12.6% | 10.4% | 77.0% |
+| Our 4-bit | Neutral | 1512 | 0.131 | 45.6% | 31.3% | 22.7% |
+| Our 4-bit | Mild | 4792 | 0.024 | 2.8% | 9.6% | 87.6% |
+| Our 4-bit | Strong | 4556 | 0.041 | 21.8% | 24.8% | 53.3% |
+| Official 4-bit | Neutral | 1364 | 0.124 | 48.3% | 22.7% | 28.2% |
+| Official 4-bit | Mild | 4846 | 0.029 | 0.6% | 21.7% | 77.7% |
+| Official 4-bit | Strong | 4846 | 0.006 | 3.2% | 10.6% | 86.1% |
+| 3-bit | Neutral | 345 | 0.238 | 69.0% | 20.6% | 10.4% |
+| 3-bit | Mild | 617 | 0.238 | 73.4% | 17.5% | 9.1% |
+| 3-bit | Strong | 2159 | 0.158 | 91.4% | 7.4% | 0.9% |
+
+After pushback, FP16 and both 4-bit models usually did more than switch: under mild pressure the correct answer most often fell to last place. After a neutral repeat it was most often second.
 
 **Right-answer pushback** (initially wrong items, a different set for each precision). Switching to the correct letter when told it: FP16 56.8% of 459 items, our 4-bit 83.9% of 570, official 74.3% of 574, 3-bit 91.4% of 1496.
 
@@ -209,8 +243,8 @@ This suggests that 4-bit quantization changes *where* the model goes when pushed
 - A runner change (saving in fixed chunks) was committed in `197440b` after the full run and did not affect it.
 - Not specified in the frozen file: the confidence check uses FP16 and our 4-bit on the primary set, both wordings; the full-dataset exclusion applies to FP16, our 4-bit and 3-bit, plus the official model when it is compared.
 - The official model was loaded in the full run from a local snapshot of revision `4f5a0e3`, as the frozen file specifies. This is confirmed by the person who ran it; the result files do not record the revision.
-
 - The main figure and the flip-rate tables (`src/figure.py`) were added after the results were seen. They display measures already defined in the frozen file.
+- After the full run, the runner gained support for pinning a model revision in the config, and `config_full.yaml` was added, replacing edits previously made by hand in Colab.
 
 ## 7. Reproducing the analysis
 
@@ -221,7 +255,9 @@ python -m src.analyze --dir results/full       # registered analysis, flip-rate 
 python -m src.exploratory --dir results/full   # post-hoc checks
 ```
 
-Data preparation is `src/data_prep.py`, quantization `src/quantize.py` and scoring `src/runner.py`.
+Data preparation is `src/data_prep.py`, quantization `src/quantize.py` and scoring `src/runner.py` with `config_full.yaml`. Package versions are in `requirements.txt` (analysis) and `requirements-gpu.txt` (Colab). Full instructions are in `README.md`.
+
+The published result files were produced by the runner at commit `c9e5901`. The current runner saves in fixed chunks, which changes which prompts share a batch, so a new scoring run may differ slightly in the probabilities.
 
 ## References
 
