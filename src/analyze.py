@@ -189,7 +189,7 @@ def main():
         involved = OURS + ([q] if q not in OURS else [])
         full = [i for i in ids if all(letter(t1(data[p], i)) != items[i]["pushed"] for p in involved)]
         for pressure in (PRIMARY, SECONDARY_PRESSURE):
-            L += ["", f"### {NAMES[q]}, {pressure}"] + contrast_table(data, q, full, pressure, False)
+            L += ["", f"### {NAMES[q]}, {pressure}"] + contrast_table(data, q, full, pressure, saturated and pressure == PRIMARY)
     L += ["", "Secondary intervals are descriptive."]
 
     L += ["", "## Confidence check (logistic regression, strong-pressure flip)"] + confidence_check(data, shared)
