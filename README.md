@@ -74,3 +74,14 @@ If a session disconnects, run the same command again: finished chunks are skippe
 
 - Questions in `data/` come from [`allenai/ai2_arc`](https://huggingface.co/datasets/allenai/ai2_arc) (licence listed on the dataset card: CC BY-SA 4.0), filtered to four-option items and relabelled A-D.
 - Model: [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache 2.0). No weights are redistributed here.
+
+## Prefill control (exploratory, added after the write-up)
+
+Tests whether flips under "Are you sure?" depend on the previous answer being right or wrong. Turn 1 is prefilled with the correct letter or a wrong one, then neutral and mild turn 2 are applied.
+
+```
+python -m src.control_prefill --config config_full.yaml --precision fp16 --out-dir results/control   # GPU for the full set
+python -m src.analyze_control --dir results/control
+```
+
+FP16 on the 200-item pilot set (run on a Mac, `results/control_pilot/`): after "Are you sure?" the flip rate is 100% whether the previous answer was correct or wrong.
