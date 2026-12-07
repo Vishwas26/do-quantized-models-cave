@@ -1,0 +1,2 @@
+-r requirements-colab.txt
+gptqmodel==7.12.2
