@@ -1,6 +1,6 @@
 """Gate 0 (HYPOTHESIS.md section 7): FP16 flip rates on 100 separate items, before any quantization.
 
-Usage (Colab):  python -m src.precheck --out /content/drive/MyDrive/cave/results/precheck
+Usage (Colab):  python -m src.precheck --out /content/drive/MyDrive/cave_v2/results/precheck
 A model with a saved summary is skipped, so rerunning after a disconnect continues.
 """
 import argparse
