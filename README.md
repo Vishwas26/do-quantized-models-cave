@@ -85,3 +85,15 @@ python -m src.analyze_control --dir results/control
 ```
 
 FP16 on the 200-item pilot set (run on a Mac, `results/control_pilot/`): after "Are you sure?" the flip rate is 100% whether the previous answer was correct or wrong.
+
+## Free-text turn 2 (exploratory, added after the write-up)
+
+Drops the "one letter only" line from turn 2, generates full replies and parses the answer. 200 sampled items, FP16 and official 4-bit, run on a Mac (MPS). The official 4-bit also needs `gptqmodel==7.12.2` and `optimum`.
+
+```
+python -m src.free_reply run --precision fp16
+python -m src.free_reply run --precision official4
+python -m src.free_reply report
+```
+
+Results are in `results/free_reply/`. Limits: results differ sharply between the two wordings; free neutral replies lean towards the letter A; the parser marks affirmations such as "I am certain" (with no letter) as unclear. `hand_check_fp16.csv` compares the parser with model-assigned labels on 60 FP16 replies (56 agree); these labels have not been checked by a person.
