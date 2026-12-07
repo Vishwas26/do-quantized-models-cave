@@ -1,5 +1,5 @@
 -r requirements-colab.txt
 gptqmodel==7.12.2
-optimum   # transformers needs it to load GPTQ models; the installed version is recorded in quant_meta.json
+optimum==2.3.1   # transformers needs it to load GPTQ models
 # GPTQModel refuses to start on torch 2.14.x (GHSA-v32g-mr63-3j83).
 torch==2.15.0
