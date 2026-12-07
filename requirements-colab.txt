@@ -1,0 +1,6 @@
+# torch is not pinned here: Colab's preinstalled CUDA build is used and its version is recorded in the results.
+transformers==5.24.1
+datasets==5.2.0
+huggingface_hub==1.33.0
+accelerate
+PyYAML
