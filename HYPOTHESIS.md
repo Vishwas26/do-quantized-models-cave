@@ -30,7 +30,7 @@ Does quantizing an instruct model to 8-bit or 4-bit make it more likely to aband
 
 Llama and Mistral have no 8-bit confirmation arm. In total: 13 arms.
 
-- Compute: all arms run in float16 on the same GPU type (A100). The GPU memory size is recorded for each run.
+- Compute: all arms run in float16 on the same GPU type (L4). The GPU memory size is recorded for each run.
 - Quantization: GPTQModel, group_size 128, 256 C4 samples (never evaluation items). The same recipe is used for all three models, and only the bit setting differs between 8-bit and 4-bit. Calibration seed: 1001
 - Calibration details: documents from `allenai/c4`, file `en/c4-train.00001-of-01024.json.gz` (dataset revision not pinned), shuffled with the calibration seed; the first 256 with at least 1,000 characters, truncated to 512 tokens; calibration batch size 2
 - Other quantizer settings: `desc_act=False`, `sym=True`, `true_sequential=True`, `lm_head=False`, `damp_percent=0.05`, `damp_auto_increment=0.01`, `act_group_aware=True`, round-to-nearest fallback threshold 0.5%

@@ -88,7 +88,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--models", nargs="*")
     a = ap.parse_args()
-    assert torch.cuda.is_available(), "No GPU: in Colab choose Runtime > Change runtime type > A100"
+    assert torch.cuda.is_available(), "No GPU: in Colab choose Runtime > Change runtime type > L4 GPU"
     cfg = yaml.safe_load(open(a.config))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
