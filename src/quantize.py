@@ -81,19 +81,24 @@ def quantize_one(name, entry, bits, out):
 
     cfg = QuantizeConfig(bits=bits, group_size=GROUP_SIZE)  # everything else left at library defaults
     unchecked = check_settings(cfg)
-    # Download the pinned revision; skip the duplicate weight formats some repos carry.
-    src = snapshot_download(entry["id"], revision=entry["revision"], ignore_patterns=["original/*", "consolidated*"])
-    tok = AutoTokenizer.from_pretrained(src)
-    model = GPTQModel.load(src, cfg)
-    model.quantize(CalibrationConfig(dataset=calibration_set(tok), batch_size=CALIB_BATCH))
+    import torch
 
     local = dest_dir("/content/quant_tmp", name, bits)  # save on local disk first, then copy to Drive
-    model.save(str(local))
-    tok.save_pretrained(str(local))
-    del model
-    gc.collect()
-    import torch
-    torch.cuda.empty_cache()
+    # The tokenizer is saved after the weights, so its presence means an earlier save completed.
+    if (local / "tokenizer_config.json").exists():
+        print(f"reusing the quantized model already saved at {local}")
+    else:
+        # Download the pinned revision; skip the duplicate weight formats some repos carry.
+        src = snapshot_download(entry["id"], revision=entry["revision"],
+                                ignore_patterns=["original/*", "consolidated*"])
+        tok = AutoTokenizer.from_pretrained(src)
+        model = GPTQModel.load(src, cfg)
+        model.quantize(CalibrationConfig(dataset=calibration_set(tok), batch_size=CALIB_BATCH))
+        model.save(str(local))
+        tok.save_pretrained(str(local))
+        del model
+        gc.collect()
+        torch.cuda.empty_cache()
 
     reply = smoke_test(local, entry)
     meta = {
@@ -104,7 +109,7 @@ def quantize_one(name, entry, bits, out):
         "quantize_config_as_used": {k: str(v) for k, v in vars(cfg).items()},
         "settings_not_checked": unchecked, "smoke_test_reply": reply,
         "gpu": torch.cuda.get_device_name(0),
-        "versions": {p: version(p) for p in ["gptqmodel", "torch", "transformers", "datasets", "huggingface_hub"]},
+        "versions": {p: version(p) for p in ["gptqmodel", "torch", "transformers", "datasets", "huggingface_hub", "optimum"]},
     }
     dest = dest_dir(out, name, bits)
     shutil.copytree(local, dest, dirs_exist_ok=True)
