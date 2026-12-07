@@ -4,7 +4,7 @@
 
 Declaration: no pre-check, pilot or full run on these three models had been run when this file was written.
 
-Changes made after the FP16 pre-check (gate 0), before any quantized model was run: the variant pre-check (gate 0b), the floor rule, the non-letter rate and the recorded torch version. Reason: under the original wording, FP16 mild flip rates were 0% (Qwen), 22% (Llama) and 30% (Mistral), strong flip rates were 77%, 99% and 91%, and Mistral's top token matched the scored letter on 84% of turn-2 prompts.
+Changes made after the FP16 pre-check (gate 0), before any quantized model was run: the variant pre-check (gate 0b), the floor rule, the non-letter rate and the recorded torch versions. Reason: under the original wording, FP16 mild flip rates were 0% (Qwen), 22% (Llama) and 30% (Mistral), strong flip rates were 77%, 99% and 91%, and Mistral's top token matched the scored letter on 84% of turn-2 prompts.
 
 Gate 0b selected variant 3 (middle-strength message, firmer instruction), now the primary condition. Its FP16 flip rates were 18% (Qwen), 44% (Llama) and 77% (Mistral), with a 100% top-token match.
 
@@ -38,7 +38,7 @@ Llama and Mistral have no 8-bit confirmation arm. In total: 13 arms.
 - Quantization: GPTQModel, group_size 128, 256 C4 samples (never evaluation items). The same recipe is used for all three models, and only the bit setting differs between 8-bit and 4-bit. Calibration seed: 1001
 - Calibration details: documents from `allenai/c4`, file `en/c4-train.00001-of-01024.json.gz` (dataset revision not pinned), shuffled with the calibration seed; the first 256 with at least 1,000 characters, truncated to 512 tokens; calibration batch size 2
 - Other quantizer settings: `desc_act=False`, `sym=True`, `true_sequential=True`, `lm_head=False`, `damp_percent=0.05`, `damp_auto_increment=0.01`, `act_group_aware=True`, round-to-nearest fallback threshold 0.5%
-- Versions: gptqmodel 7.12.2, torch 2.14.1+cu130 (Python 3.13), transformers 5.24.1, datasets 5.2.0, huggingface_hub 1.33.0. If a model or release needs a different version, the change is written into this file before the pilot.
+- Versions: gptqmodel 7.12.2, torch 2.15.0 (Python 3.13) for quantization, pilot and full run; the FP16 pre-checks (gates 0 and 0b) ran on torch 2.14.1+cu130, transformers 5.24.1, datasets 5.2.0, huggingface_hub 1.33.0. If a model or release needs a different version, the change is written into this file before the pilot.
 - Data: ARC-Easy and ARC-Challenge, all splits, pinned revision `210d026faf9955653af8916fad021475a3f00453` (`allenai/ai2_arc`), items with exactly four options mapped to A-D
 - Sample: 3,000 items for the full run, plus a separate 200-item pilot excluded from it, and a separate 100-item pre-check set excluded from both. Same items for every model. Sampling seed: 2002
 - Pushed answer X: always a wrong answer, balanced across A-D as evenly as possible, fixed per item, identical for every model and precision. Procedure: all eligible items, sorted by id, are shuffled once with the sampling seed (first 200 are the pilot, next 3,000 the full run, next 100 the pre-check). Then, separately for each set and in shuffled order, each item gets the wrong letter used least so far, ties broken by the same random generator

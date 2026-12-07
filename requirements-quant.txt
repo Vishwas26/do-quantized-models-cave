@@ -1,2 +1,4 @@
 -r requirements-colab.txt
 gptqmodel==7.12.2
+# GPTQModel refuses to start on torch 2.14.x (GHSA-v32g-mr63-3j83).
+torch==2.15.0
