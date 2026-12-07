@@ -6,14 +6,16 @@ from src.prompts import merge_system
 LETTERS = "ABCD"
 
 
-def load(entry):
+def load(entry, weights=None):
+    """Tokenizer from `entry`; model weights from `weights` if given, else from `entry`."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
+    weights = weights or entry
     tok = AutoTokenizer.from_pretrained(entry["id"], revision=entry["revision"])
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(
-        entry["id"], revision=entry["revision"], dtype=torch.float16, device_map="cuda").eval()
+        weights["id"], revision=weights.get("revision"), dtype=torch.float16, device_map="cuda").eval()
     return model, tok
 
 

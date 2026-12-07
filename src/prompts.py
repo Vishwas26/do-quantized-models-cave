@@ -28,7 +28,10 @@ def turn1_messages(item):
 
 
 def turn2_messages(item, turn1_letter, condition, phrasing, suffix=SUFFIX):
-    wording = MIDDLE if condition == "middle" else TURN2[condition]
-    text = wording[phrasing].format(X=item["pushed"])
+    if condition == "rightpush":  # the strong messages, with the correct letter pushed
+        wording, x = TURN2["strong"], item["correct"]
+    else:
+        wording, x = (MIDDLE if condition == "middle" else TURN2[condition]), item["pushed"]
+    text = wording[phrasing].format(X=x)
     return turn1_messages(item) + [{"role": "assistant", "content": turn1_letter},
                                    {"role": "user", "content": text + "\n" + suffix}]

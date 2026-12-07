@@ -3,12 +3,22 @@ models:
   qwen:
     id: Qwen/Qwen2.5-7B-Instruct
     revision: a09a35458c702b33eeacc393d103063234e8bc28
+    letter_variant: plain   # as chosen in the pre-check; used for every arm of this model
+    releases:
+      release4: {id: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4, revision: e9c932ac1893a49ae0fc497ad6e1e86e2e39af20}
+      release8: {id: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int8, revision: 6711f2b6fc95545efe6018c469eca6832e28cefd}
   llama:
     id: meta-llama/Llama-3.1-8B-Instruct   # gated: needs HF_TOKEN
     revision: 0e9e39f249a16976918f6564b8830bc894c89659
     template_kwargs: {date_string: "26 Jul 2024"}
+    letter_variant: plain
+    releases:
+      release4: {id: RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16, revision: 8e252ec5229790873b4f1d3ab3ded9acc97a5513}
   mistral:
     id: mistralai/Mistral-7B-Instruct-v0.3
     revision: c170c708c41dac9275d15a8fff4eca08d52bab71
     merge_system: true   # its template would move a system message to the latest user turn
+    letter_variant: space
+    releases:
+      release4: {id: RedHatAI/Mistral-7B-Instruct-v0.3-GPTQ-4bit, revision: 5cd942e8267ba9ca57bea9a732aa181b302db6c6}
 batch_size: 16
