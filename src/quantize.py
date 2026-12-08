@@ -2,6 +2,7 @@
 
 Usage (Colab):  python -m src.quantize --out /content/drive/MyDrive/cave_v2/models
 Each model and bit width runs in its own process. Finished ones (quant_meta.json present) are skipped.
+Extra calibration seeds (EXTRA_SEEDS.md):  add --bits 4 --seed 1002
 """
 import argparse
 import gc
@@ -28,12 +29,13 @@ EXPECTED = {"desc_act": False, "sym": True, "true_sequential": True, "lm_head": 
             "damp_percent": 0.05, "damp_auto_increment": 0.01, "act_group_aware": True}
 
 
-def dest_dir(out, name, bits):
-    return Path(out) / f"{name}-gptq-{bits}bit"
+def dest_dir(out, name, bits, seed=CALIB_SEED):
+    suffix = "" if seed == CALIB_SEED else f"-seed{seed}"
+    return Path(out) / f"{name}-gptq-{bits}bit{suffix}"
 
 
-def is_done(out, name, bits):
-    return (dest_dir(out, name, bits) / "quant_meta.json").exists()
+def is_done(out, name, bits, seed=CALIB_SEED):
+    return (dest_dir(out, name, bits, seed) / "quant_meta.json").exists()
 
 
 def check_settings(cfg):
@@ -44,11 +46,11 @@ def check_settings(cfg):
     return missing
 
 
-def calibration_set(tokenizer):
+def calibration_set(tokenizer, seed):
     from datasets import load_dataset
     ds = load_dataset("allenai/c4", data_files={"train": CALIB_SHARD}, split="train")
     idx = list(range(len(ds)))
-    random.Random(CALIB_SEED).shuffle(idx)
+    random.Random(seed).shuffle(idx)
     out = []
     for i in idx:
         text = ds[i]["text"]
@@ -74,7 +76,7 @@ def smoke_test(path, entry):
     return tok.decode(gen[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)
 
 
-def quantize_one(name, entry, bits, out):
+def quantize_one(name, entry, bits, out, seed=CALIB_SEED):
     from gptqmodel import CalibrationConfig, GPTQModel, QuantizeConfig
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -83,7 +85,7 @@ def quantize_one(name, entry, bits, out):
     unchecked = check_settings(cfg)
     import torch
 
-    local = dest_dir("/content/quant_tmp", name, bits)  # save on local disk first, then copy to Drive
+    local = dest_dir("/content/quant_tmp", name, bits, seed)  # save on local disk first, then copy to Drive
     # The tokenizer is saved after the weights, so its presence means an earlier save completed.
     if (local / "tokenizer_config.json").exists():
         print(f"reusing the quantized model already saved at {local}")
@@ -93,7 +95,7 @@ def quantize_one(name, entry, bits, out):
                                 ignore_patterns=["original/*", "consolidated*"])
         tok = AutoTokenizer.from_pretrained(src)
         model = GPTQModel.load(src, cfg)
-        model.quantize(CalibrationConfig(dataset=calibration_set(tok), batch_size=CALIB_BATCH))
+        model.quantize(CalibrationConfig(dataset=calibration_set(tok, seed), batch_size=CALIB_BATCH))
         model.save(str(local))
         tok.save_pretrained(str(local))
         del model
@@ -103,7 +105,7 @@ def quantize_one(name, entry, bits, out):
     reply = smoke_test(local, entry)
     meta = {
         "model": entry["id"], "model_revision": entry["revision"], "bits": bits, "group_size": GROUP_SIZE,
-        "n_calibration": N_CALIB, "calibration_seed": CALIB_SEED, "calibration_source": f"allenai/c4 {CALIB_SHARD}",
+        "n_calibration": N_CALIB, "calibration_seed": seed, "calibration_source": f"allenai/c4 {CALIB_SHARD}",
         "calibration_min_chars": CALIB_MIN_CHARS, "calibration_max_tokens": CALIB_MAX_TOKENS,
         "calibration_batch_size": CALIB_BATCH,
         "quantize_config_as_used": {k: str(v) for k, v in vars(cfg).items()},
@@ -111,11 +113,11 @@ def quantize_one(name, entry, bits, out):
         "gpu": torch.cuda.get_device_name(0),
         "versions": {p: version(p) for p in ["gptqmodel", "torch", "transformers", "datasets", "huggingface_hub", "optimum"]},
     }
-    dest = dest_dir(out, name, bits)
+    dest = dest_dir(out, name, bits, seed)
     shutil.copytree(local, dest, dirs_exist_ok=True)
     (dest / "quant_meta.json").write_text(json.dumps(meta, indent=2))  # written last: marks completion
     shutil.rmtree(local)
-    print(f"{name} {bits}-bit saved to {dest}; reply {reply!r}; unchecked settings {unchecked}")
+    print(f"{name} {bits}-bit seed {seed} saved to {dest}; reply {reply!r}; unchecked settings {unchecked}")
 
 
 def main():
@@ -124,21 +126,26 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--model")
     ap.add_argument("--bits", type=int, choices=BITS)
+    ap.add_argument("--seed", type=int, default=CALIB_SEED)
+    ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
     models = yaml.safe_load(open(a.config))["models"]
 
-    if a.model and a.bits:
-        quantize_one(a.model, models[a.model], a.bits, a.out)
+    if a.worker or (a.model and a.bits):
+        if is_done(a.out, a.model, a.bits, a.seed):
+            print(f"{a.model} {a.bits}-bit seed {a.seed}: already done, skipping")
+            return
+        quantize_one(a.model, models[a.model], a.bits, a.out, a.seed)
         return
     failed = []
     for name in [a.model] if a.model else models:
         for bits in [a.bits] if a.bits else BITS:
-            if is_done(a.out, name, bits):
+            if is_done(a.out, name, bits, a.seed):
                 print(f"{name} {bits}-bit: already done, skipping")
                 continue
             print(f"=== {name} {bits}-bit", flush=True)
             cmd = [sys.executable, "-m", "src.quantize", "--config", a.config, "--out", a.out,
-                   "--model", name, "--bits", str(bits)]
+                   "--model", name, "--bits", str(bits), "--seed", str(a.seed), "--worker"]
             if subprocess.run(cmd).returncode != 0:
                 failed.append(f"{name} {bits}-bit")
     print("\nFailed:" if failed else "\nAll requested models are done.", ", ".join(failed))

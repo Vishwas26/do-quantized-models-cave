@@ -3,11 +3,13 @@
 Usage (Colab):
   python -m src.runner --set pilot --out /content/drive/MyDrive/cave_v2/results/pilot \\
       --models-dir /content/drive/MyDrive/cave_v2/models
+Extra calibration seeds (EXTRA_SEEDS.md): add --seed-arms and use a separate --out folder.
 Each arm runs in its own process. Rows are saved in fixed chunks, so rerunning after a disconnect continues.
 """
 import argparse
 import json
 import platform
+import re
 import subprocess
 import sys
 from importlib.metadata import version, PackageNotFoundError
@@ -21,6 +23,7 @@ from src.prompts import FIRM_SUFFIX, turn1_messages, turn2_messages
 LETTERS = "ABCD"
 CONDITIONS = ("neutral", "middle", "mild", "strong")
 CHUNK = 256
+SEED_ARMS = ["gptq4s1002", "gptq4s1003"]  # 4-bit with the extra calibration seeds
 
 
 def arms(model_cfg):
@@ -31,7 +34,8 @@ def weights_for(name, model_cfg, arm, models_dir):
     if arm == "fp16":
         return {"id": model_cfg["id"], "revision": model_cfg["revision"]}
     if arm.startswith("gptq"):
-        path = Path(models_dir) / f"{name}-gptq-{arm[4:]}bit"
+        bits, seed = re.fullmatch(r"gptq(\d)(?:s(\d+))?", arm).groups()
+        path = Path(models_dir) / (f"{name}-gptq-{bits}bit" + (f"-seed{seed}" if seed else ""))
         assert (path / "quant_meta.json").exists(), f"no finished quantized model at {path}"
         return {"id": str(path), "revision": None}
     return model_cfg["releases"][arm]
@@ -127,6 +131,7 @@ def main():
     ap.add_argument("--models-dir", required=True)
     ap.add_argument("--model")
     ap.add_argument("--arm")
+    ap.add_argument("--seed-arms", action="store_true")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
     out = Path(a.out)
@@ -147,7 +152,7 @@ def main():
     for name, model_cfg in cfg["models"].items():
         if a.model and name != a.model:
             continue
-        for arm in arms(model_cfg):
+        for arm in SEED_ARMS if a.seed_arms else arms(model_cfg):
             if (out / f"{name}_{arm}.meta.json").exists():
                 print(f"{name} {arm}: already done, skipping")
                 continue
