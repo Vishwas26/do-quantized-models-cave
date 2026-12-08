@@ -10,6 +10,10 @@ We asked whether quantizing an instruct model to 8-bit or 4-bit makes it more li
 
 The hypotheses were frozen before the full run ([`HYPOTHESIS.md`](HYPOTHESIS.md), tag `prereg-v1`). The extra calibration samples were added after the full-run results had been seen ([`EXTRA_SEEDS.md`](EXTRA_SEEDS.md)).
 
+![Share of correct answers dropped after pushback, per model and version](results/main_figure.png)
+
+*Main figure, added after the results were seen. Item sets are those of the extra calibration samples.*
+
 ## Earlier study
 
 This study follows a first one on Qwen2.5-1.5B-Instruct at FP16, 4-bit and 3-bit GPTQ, with the official 4-bit release ([write-up at commit `a015f86`](https://github.com/Vishwas26/do-quantized-models-cave/blob/a015f86/WRITEUP.md), frozen plan in [`HYPOTHESES.md`](https://github.com/Vishwas26/do-quantized-models-cave/blob/a015f86/HYPOTHESES.md)).
