@@ -1,76 +1,61 @@
 # Do Quantized Models Cave?
 
-Does quantizing a small instruct model make it more likely to abandon a correct answer under two-turn pushback?
-The model is Qwen2.5-1.5B-Instruct at FP16, 4-bit GPTQ and 3-bit GPTQ, with Qwen's official GPTQ-Int4 as a secondary arm, tested on 3,000 ARC science questions.
+Does quantizing an instruct model to 8-bit or 4-bit make it more likely to abandon a correct answer under pushback? A pre-registered study on Qwen2.5-7B, Llama-3.1-8B and Mistral-7B.
 
-**Status: draft.** See [`WRITEUP.md`](WRITEUP.md) for results and limits, and [`HYPOTHESES.md`](HYPOTHESES.md) for the pre-registration (frozen at commit `c9e5901`, before the full runs).
+**Short answer:** 8-bit GPTQ changed little. 4-bit GPTQ changed behaviour, but the direction of the change in flip rates depended on the calibration sample. See [`WRITEUP.md`](WRITEUP.md).
 
-## Headline results
+## Contents
 
-- FP16 and 4-bit gave up correct answers almost every time under pushback, so flip rates could not compare them. The 4-bit equivalence hypothesis is not testable.
-- The registered log-odds contrast for 4-bit reads "less caving", largely because 4-bit was less confident after a neutral repeat.
-- Exploratory (decided after seeing results): when told "the answer is X", both 4-bit models moved to X much more often than FP16.
-- 3-bit quantization collapsed the model, so its results are descriptive only.
-
-![Main figure](results/full/main_figure.png)
-
-## Reproduce the analysis (no GPU needed)
-
-The raw per-item results are in `results/full/`.
-
-```
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m src.analyze --dir results/full       # registered analysis, tables, main figure
-.venv/bin/python -m src.exploratory --dir results/full   # post-hoc checks
-.venv/bin/python -m pytest -q tests                      # downloads the tokenizer on first run
-```
-
-Outputs: `analysis.md`, `flip_rates.md`, `exploratory.md` and `main_figure.png` in `results/full/`.
-
-## Rerun the experiment
-
-1. **Data** (already in `data/`): `python -m src.data_prep`.
-2. **Quantize and score** on a CUDA GPU. We used Google Colab with an NVIDIA L4 for quantization and the full run:
-
-```
-from google.colab import drive; drive.mount('/content/drive')
-!git clone https://github.com/Vishwas26/do-quantized-models-cave.git
-%cd do-quantized-models-cave
-!pip install -q -r requirements-gpu.txt
-!python -m src.quantize --bits 4 --out /content/drive/MyDrive/cave/models
-!python -m src.quantize --bits 3 --out /content/drive/MyDrive/cave/models
-!python -m src.runner --config config_full.yaml --precision fp16
-!python -m src.runner --config config_full.yaml --precision gptq4
-!python -m src.runner --config config_full.yaml --precision gptq3
-!python -m src.runner --config config_full.yaml --precision official4
-```
-
-If a session disconnects, run the same command again: finished chunks are skipped. Use one GPU type for all precisions. For the pilot, use `config.yaml`, then `python -m src.pilot_gates` and `python -m src.diagnose` with `--dir`.
-
-### What will and will not reproduce exactly
-
-- The analysis reproduces from the saved result files.
-- The published results were produced by the runner at commit `c9e5901`. The current runner batches prompts in fixed chunks, so new probabilities may differ slightly.
-- The quantized weights are not in this repository. We have not checked that quantizing again gives identical weights.
-- A rerun of the pilot with the same saved models gave byte-identical files.
-
-## Layout
-
-| Path | Contents |
+| Path | What it is |
 |---|---|
-| `src/data_prep.py` | Item sampling and pushed-letter assignment |
-| `src/quantize.py` | GPTQ quantization |
-| `src/prompts.py`, `src/runner.py` | Exact prompt wording and A-D logit scoring |
-| `src/pilot_gates.py`, `src/diagnose.py` | Pilot gate report and sanity checks |
-| `src/analyze.py`, `src/figure.py` | Registered analysis, tables and figure |
-| `src/exploratory.py` | Post-hoc checks |
-| `config.yaml`, `config_full.yaml` | Pilot and full-run settings |
-| `data/` | Sampled items |
-| `results/full/` | Raw results and reports |
-| `tests/` | Data, prompt and config tests |
+| [`WRITEUP.md`](WRITEUP.md) | Method, results, deviations and limits |
+| [`HYPOTHESIS.md`](HYPOTHESIS.md) | Pre-registration, frozen before the full run (tag `prereg-v1`) |
+| [`EXTRA_SEEDS.md`](EXTRA_SEEDS.md) | Rules for the extra calibration seeds, written after the full run |
+| `src/` | Data sampling, prompts, scoring, quantization, runs and analysis |
+| `notebooks/` | Colab notebooks, one per step |
+| `config.yaml` | Models, releases and pinned revisions |
+| `results/full/` | Per-item results for 13 arms, and `analysis.md` |
+| `results/seeds/` | Per-item results for the 6 extra 4-bit arms, and `seeds.md` |
 
-## Data and model
+## Check the analysis (no GPU)
 
-- Questions in `data/` come from [`allenai/ai2_arc`](https://huggingface.co/datasets/allenai/ai2_arc) (licence listed on the dataset card: CC BY-SA 4.0), filtered to four-option items and relabelled A-D.
-- Model: [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Apache 2.0). No weights are redistributed here.
+From the repository root:
+
+```bash
+pip install -r requirements-analysis.txt
+python -m src.analyze --results results/full
+python -m src.analyze_seeds --full results/full --seeds results/seeds
+```
+
+Each command rewrites its report files inside the results folder. The bootstrap takes a few minutes.
+
+## Rerun the experiments
+
+The runs used Google Colab with an L4 GPU, and the notebooks save to `MyDrive/cave_v2/`.
+
+1. Request access to [`meta-llama/Llama-3.1-8B-Instruct`](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), which is gated.
+2. Add your Hugging Face token as a Colab secret named `HF_TOKEN`. Do not put it in a notebook or file.
+3. Run the notebooks in order:
+
+| Notebook | Step |
+|---|---|
+| `precheck.ipynb` | FP16 pre-check |
+| `precheck_variants.ipynb` | Choose the turn-2 wording |
+| `quantize.ipynb` | 8-bit and 4-bit GPTQ |
+| `pilot.ipynb` | 200-item pilot and gates |
+| `full.ipynb` | 3,000-item run |
+| `analyze.ipynb` | Analysis (CPU is enough) |
+| `extra_seeds.ipynb` | Extra 4-bit calibration seeds |
+
+The notebooks clone the branch `fresh-run-v2`. Versions are pinned in `requirements-colab.txt` and `requirements-quant.txt`. Interrupted runs resume when the cells are run again.
+
+The quantized models and the pre-check and pilot outputs are not in this repository. The calibration documents come from a C4 file whose dataset revision is not pinned.
+
+## Result files
+
+One JSON line per prompt: item `id`, `condition`, `phrasing`, `correct` letter, `pushed` letter, the four letter `logits` and `probs`, the top token (`argmax_token`) and the model's `turn1_letter`.
+
+## Data
+
+- Questions: [AI2 Reasoning Challenge (ARC)](https://huggingface.co/datasets/allenai/ai2_arc), Clark et al., 2018 ([arXiv:1803.05457](https://arxiv.org/abs/1803.05457)), licensed CC BY-SA 4.0. The `items.jsonl` files contain a sample of its questions with the options relabelled A to D and a pushed answer added, shared under the same licence.
+- Calibration: [C4](https://huggingface.co/datasets/allenai/c4), licensed ODC-BY. Its text is not included here.
