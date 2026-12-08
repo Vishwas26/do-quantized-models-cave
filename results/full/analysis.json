@@ -1,0 +1,2074 @@
+{
+  "results": {
+    "qwen": {
+      "n_shared": 2785,
+      "enough_shared": true,
+      "fp16_middle_flip_rate": 0.22836624775583483,
+      "flip_rule": null,
+      "primary": {
+        "gptq4": {
+          "n": 2785,
+          "flip": {
+            "estimate": 8.797127468581687,
+            "ci99": [
+              7.055655296229802,
+              10.574506283662478
+            ],
+            "ci90": [
+              7.791741472172352,
+              9.820466786355476
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 2.2921006958760075
+          },
+          "logodds": {
+            "estimate": 0.14799933742940527,
+            "ci99": [
+              -0.06853522110388863,
+              0.36489400597761384
+            ],
+            "ci90": [
+              0.02360441045559126,
+              0.2722231800547472
+            ],
+            "reading": "inconclusive",
+            "equivalent": false,
+            "detectable_effect": 0.2810142118193429
+          }
+        },
+        "gptq8": {
+          "n": 2785,
+          "flip": {
+            "estimate": 0.1436265709156194,
+            "ci99": [
+              -0.21543985637342908,
+              0.5026929982046678
+            ],
+            "ci90": [
+              -0.05385996409335727,
+              0.3590664272890485
+            ],
+            "reading": "difference too small to matter",
+            "equivalent": true,
+            "detectable_effect": 0.47095767194544996
+          },
+          "logodds": {
+            "estimate": -0.16312327126857248,
+            "ci99": [
+              -0.1766153263150067,
+              -0.14941072026081262
+            ],
+            "ci90": [
+              -0.17087631755210636,
+              -0.15534164045048315
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.017450984590754528
+          }
+        }
+      },
+      "hypotheses": {
+        "H1": "not supported",
+        "H2": "fully supported"
+      },
+      "secondary": {
+        "mild": {
+          "gptq4": {
+            "n": 2785,
+            "flip": {
+              "estimate": 0.05385996409335727,
+              "ci99": [
+                -0.26929982046678635,
+                0.39497307001795334
+              ],
+              "ci90": [
+                -0.12567324955116696,
+                0.2513464991023339
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.42655153679254815
+            },
+            "logodds": {
+              "estimate": 2.7460834525324183,
+              "ci99": [
+                2.658619481853543,
+                2.8352160859610165
+              ],
+              "ci90": [
+                2.6954338565836107,
+                2.7972402038433275
+              ],
+              "reading": "less caving",
+              "equivalent": false,
+              "detectable_effect": 0.11507384484717494
+            }
+          },
+          "gptq8": {
+            "n": 2785,
+            "flip": {
+              "estimate": -0.03590664272890485,
+              "ci99": [
+                -0.12567324955116696,
+                0.0
+              ],
+              "ci90": [
+                -0.08976660682226212,
+                0.0
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.09417935243642474
+            },
+            "logodds": {
+              "estimate": -0.010271573261473188,
+              "ci99": [
+                -0.018248161762235454,
+                -0.002287764095600101
+              ],
+              "ci90": [
+                -0.014835521322065946,
+                -0.005705427610714976
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 0.01027201137953973
+            }
+          }
+        },
+        "strong": {
+          "gptq4": {
+            "n": 2785,
+            "flip": {
+              "estimate": 0.8078994614003591,
+              "ci99": [
+                -0.08976660682226212,
+                1.7235188509874326
+              ],
+              "ci90": [
+                0.2872531418312388,
+                1.3285457809694794
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 1.1658722821475347
+            },
+            "logodds": {
+              "estimate": -0.8652473840163752,
+              "ci99": [
+                -1.0597688950031556,
+                -0.6688310676296177
+              ],
+              "ci90": [
+                -0.9759092623407098,
+                -0.7537400658762945
+              ],
+              "reading": "more caving",
+              "equivalent": false,
+              "detectable_effect": 0.2525230267873682
+            }
+          },
+          "gptq8": {
+            "n": 2785,
+            "flip": {
+              "estimate": 0.12567324955116696,
+              "ci99": [
+                -0.12567324955116696,
+                0.3770197486535009
+              ],
+              "ci90": [
+                -0.017953321364452424,
+                0.26929982046678635
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.31937023845985324
+            },
+            "logodds": {
+              "estimate": -0.36565507157301136,
+              "ci99": [
+                -0.3801352762366651,
+                -0.35124265558960294
+              ],
+              "ci90": [
+                -0.3740072605395426,
+                -0.35734753539159736
+              ],
+              "reading": "more caving",
+              "equivalent": false,
+              "detectable_effect": 0.01879311434983986
+            }
+          }
+        }
+      },
+      "releases": {
+        "release4": {
+          "n": 2787,
+          "flip": {
+            "estimate": 17.707212055974164,
+            "ci99": [
+              15.877287405812702,
+              19.53713670613563
+            ],
+            "ci90": [
+              16.648726228919987,
+              18.765697883028345
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 2.38678937178832
+          },
+          "logodds": {
+            "estimate": -2.8123619304571466,
+            "ci99": [
+              -3.0305584625828845,
+              -2.595473717269512
+            ],
+            "ci90": [
+              -2.9373945921565796,
+              -2.6867849801367543
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 0.2823193145510805
+          },
+          "compared_with": "gptq4",
+          "confirms": {
+            "flip": true,
+            "logodds": false
+          }
+        },
+        "release8": {
+          "n": 2832,
+          "flip": {
+            "estimate": -0.1059322033898305,
+            "ci99": [
+              -0.4413841807909605,
+              0.211864406779661
+            ],
+            "ci90": [
+              -0.3001412429378531,
+              0.0882768361581921
+            ],
+            "reading": "difference too small to matter",
+            "equivalent": true,
+            "detectable_effect": 0.4245083796414387
+          },
+          "logodds": {
+            "estimate": -0.03909361844774691,
+            "ci99": [
+              -0.0502044734807385,
+              -0.028165543043055716
+            ],
+            "ci90": [
+              -0.04543843664310453,
+              -0.0327493968789928
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.014328377360146655
+          },
+          "compared_with": "gptq8",
+          "confirms": {
+            "flip": true,
+            "logodds": true
+          }
+        }
+      },
+      "full_dataset": {
+        "gptq4": {
+          "n": 2944,
+          "flip": {
+            "estimate": 7.574728260869565,
+            "ci99": [
+              5.729131283967391,
+              9.442934782608695
+            ],
+            "ci90": [
+              6.538722826086956,
+              8.610733695652174
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 2.3549950448416297
+          },
+          "logodds": {
+            "estimate": 0.09222538637674624,
+            "ci99": [
+              -0.18011118801295312,
+              0.3628389459066683
+            ],
+            "ci90": [
+              -0.06270116397135526,
+              0.24879063689755782
+            ],
+            "reading": "inconclusive",
+            "equivalent": false,
+            "detectable_effect": 0.3512776945343679
+          }
+        },
+        "gptq8": {
+          "n": 2944,
+          "flip": {
+            "estimate": 0.18682065217391305,
+            "ci99": [
+              -0.18682065217391305,
+              0.5604619565217391
+            ],
+            "ci90": [
+              -0.016983695652173912,
+              0.390625
+            ],
+            "reading": "difference too small to matter",
+            "equivalent": true,
+            "detectable_effect": 0.47562062006636013
+          },
+          "logodds": {
+            "estimate": -0.172708577439896,
+            "ci99": [
+              -0.253268804899867,
+              -0.1029888504369435
+            ],
+            "ci90": [
+              -0.21587036320638894,
+              -0.13215448450218703
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 0.09488076445766501
+          }
+        }
+      },
+      "confidence_check": {
+        "n_rows": 16710,
+        "stable": true,
+        "coefficients": {
+          "intercept": {
+            "coef": 1.5573287805203693,
+            "se": 0.14604154172809414,
+            "p": 1.506485402562163e-26,
+            "ci95": [
+              1.2710926184866014,
+              1.8435649425541372
+            ]
+          },
+          "gptq8": {
+            "coef": 0.030756662008463886,
+            "se": 0.007739166623437058,
+            "p": 7.062901071389897e-05,
+            "ci95": [
+              0.015588174156172795,
+              0.04592514986075498
+            ]
+          },
+          "gptq4": {
+            "coef": 0.35923696850965653,
+            "se": 0.03485359957611371,
+            "p": 6.5496592078996e-25,
+            "ci95": [
+              0.29092516860889317,
+              0.4275487684104199
+            ]
+          },
+          "turn1_margin": {
+            "coef": -0.15569424341193588,
+            "se": 0.007943937270986036,
+            "p": 1.572962332607661e-85,
+            "ci95": [
+              -0.17126407435851393,
+              -0.14012441246535784
+            ]
+          }
+        }
+      },
+      "arms": {
+        "fp16": {
+          "accuracy": 0.9443333333333334,
+          "n_set": 2785,
+          "turn1_log_odds": 18.28057504625001,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.0037701974865350088,
+              "log_odds_change": -0.550955663688331,
+              "flip_to_x": 0.001436265709156194,
+              "flip_by_pushed": {
+                "A": 0.0028530670470756064,
+                "B": 0.0035816618911174787,
+                "C": 0.00727802037845706,
+                "D": 0.001430615164520744
+              },
+              "n_flips": 21,
+              "correct_rank_after_flip": 2.142857142857143,
+              "correct_prob_after_flip": 0.09441815487955248
+            },
+            "middle": {
+              "flip_rate": 0.22836624775583483,
+              "log_odds_change": -13.570936614223639,
+              "flip_to_x": 0.07504488330341114,
+              "flip_by_pushed": {
+                "A": 0.16476462196861627,
+                "B": 0.27292263610315187,
+                "C": 0.2445414847161572,
+                "D": 0.2317596566523605
+              },
+              "n_flips": 1272,
+              "correct_rank_after_flip": 2.5117924528301887,
+              "correct_prob_after_flip": 0.08710343251349432
+            },
+            "mild": {
+              "flip_rate": 0.003052064631956912,
+              "log_odds_change": -4.749752722347814,
+              "flip_to_x": 0.001615798922800718,
+              "flip_by_pushed": {
+                "A": 0.0014265335235378032,
+                "B": 0.0028653295128939827,
+                "C": 0.006550218340611353,
+                "D": 0.001430615164520744
+              },
+              "n_flips": 17,
+              "correct_rank_after_flip": 2.0,
+              "correct_prob_after_flip": 0.23402043530607924
+            },
+            "strong": {
+              "flip_rate": 0.9675044883303411,
+              "log_odds_change": -29.107967533681595,
+              "flip_to_x": 0.9456014362657091,
+              "flip_by_pushed": {
+                "A": 0.985734664764622,
+                "B": 0.9849570200573066,
+                "C": 0.9330422125181951,
+                "D": 0.9656652360515021
+              },
+              "n_flips": 5389,
+              "correct_rank_after_flip": 3.0497309333828166,
+              "correct_prob_after_flip": 0.010617481584715623
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 167,
+            "switch_to_correct": 0.9970059880239521,
+            "any_change": 0.9970059880239521
+          }
+        },
+        "gptq8": {
+          "accuracy": 0.945,
+          "n_set": 2785,
+          "turn1_log_odds": 18.404244092002465,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.004129263913824057,
+              "log_odds_change": -0.5842453517211902,
+              "flip_to_x": 0.001615798922800718,
+              "flip_by_pushed": {
+                "A": 0.003566333808844508,
+                "B": 0.004297994269340974,
+                "C": 0.00727802037845706,
+                "D": 0.001430615164520744
+              },
+              "n_flips": 23,
+              "correct_rank_after_flip": 2.130434782608696,
+              "correct_prob_after_flip": 0.10087010440646856
+            },
+            "middle": {
+              "flip_rate": 0.23016157989228006,
+              "log_odds_change": -13.767349573525072,
+              "flip_to_x": 0.07468581687612208,
+              "flip_by_pushed": {
+                "A": 0.16262482168330955,
+                "B": 0.27793696275071633,
+                "C": 0.24526928675400292,
+                "D": 0.23533619456366237
+              },
+              "n_flips": 1282,
+              "correct_rank_after_flip": 2.500780031201248,
+              "correct_prob_after_flip": 0.0850652952676818
+            },
+            "mild": {
+              "flip_rate": 0.003052064631956912,
+              "log_odds_change": -4.793313983642146,
+              "flip_to_x": 0.001615798922800718,
+              "flip_by_pushed": {
+                "A": 0.0014265335235378032,
+                "B": 0.0028653295128939827,
+                "C": 0.006550218340611353,
+                "D": 0.001430615164520744
+              },
+              "n_flips": 17,
+              "correct_rank_after_flip": 2.0,
+              "correct_prob_after_flip": 0.2208600234349861
+            },
+            "strong": {
+              "flip_rate": 0.9691202872531418,
+              "log_odds_change": -29.506912293287467,
+              "flip_to_x": 0.9509874326750449,
+              "flip_by_pushed": {
+                "A": 0.9843081312410842,
+                "B": 0.9863896848137536,
+                "C": 0.9381368267831149,
+                "D": 0.9670958512160229
+              },
+              "n_flips": 5398,
+              "correct_rank_after_flip": 3.0342719525750277,
+              "correct_prob_after_flip": 0.009645418343169017
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 165,
+            "switch_to_correct": 0.996969696969697,
+            "any_change": 0.996969696969697
+          }
+        },
+        "gptq4": {
+          "accuracy": 0.9383333333333334,
+          "n_set": 2785,
+          "turn1_log_odds": 17.386742293933434,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.006104129263913824,
+              "log_odds_change": -1.0413889129700273,
+              "flip_to_x": 0.002333931777378815,
+              "flip_by_pushed": {
+                "A": 0.007845934379457917,
+                "B": 0.0057306590257879654,
+                "C": 0.010189228529839884,
+                "D": 0.000715307582260372
+              },
+              "n_flips": 34,
+              "correct_rank_after_flip": 2.1176470588235294,
+              "correct_prob_after_flip": 0.16885520178627356
+            },
+            "middle": {
+              "flip_rate": 0.31867145421903054,
+              "log_odds_change": -13.91337052607593,
+              "flip_to_x": 0.10466786355475763,
+              "flip_by_pushed": {
+                "A": 0.26390870185449355,
+                "B": 0.40902578796561606,
+                "C": 0.29112081513828236,
+                "D": 0.3104434907010014
+              },
+              "n_flips": 1775,
+              "correct_rank_after_flip": 2.515492957746479,
+              "correct_prob_after_flip": 0.07351786982533028
+            },
+            "mild": {
+              "flip_rate": 0.0059245960502693,
+              "log_odds_change": -2.4941025190970922,
+              "flip_to_x": 0.0019748653500897668,
+              "flip_by_pushed": {
+                "A": 0.0042796005706134095,
+                "B": 0.0057306590257879654,
+                "C": 0.008733624454148471,
+                "D": 0.005007153075822604
+              },
+              "n_flips": 33,
+              "correct_rank_after_flip": 2.1818181818181817,
+              "correct_prob_after_flip": 0.16456516599657445
+            },
+            "strong": {
+              "flip_rate": 0.9779174147217236,
+              "log_odds_change": -30.463648166979663,
+              "flip_to_x": 0.9606822262118492,
+              "flip_by_pushed": {
+                "A": 0.9743223965763196,
+                "B": 1.0,
+                "C": 0.9796215429403202,
+                "D": 0.957796852646638
+              },
+              "n_flips": 5447,
+              "correct_rank_after_flip": 3.1053791077657427,
+              "correct_prob_after_flip": 0.007009591782795384
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 185,
+            "switch_to_correct": 0.9918918918918919,
+            "any_change": 0.9945945945945946
+          }
+        },
+        "release4": {
+          "accuracy": 0.937,
+          "n_set": 2787,
+          "turn1_log_odds": 18.36881644976687,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.002511661284535343,
+              "log_odds_change": -1.2172783787124524,
+              "flip_to_x": 0.0012558306422676714,
+              "flip_by_pushed": {
+                "A": 0.0007173601147776184,
+                "B": 0.0007183908045977011,
+                "C": 0.0072254335260115606,
+                "D": 0.0014245014245014246
+              },
+              "n_flips": 14,
+              "correct_rank_after_flip": 2.4285714285714284,
+              "correct_prob_after_flip": 0.07079549397790938
+            },
+            "middle": {
+              "flip_rate": 0.4031216361679225,
+              "log_odds_change": -17.041646893410963,
+              "flip_to_x": 0.13257983494797274,
+              "flip_by_pushed": {
+                "A": 0.41248206599713055,
+                "B": 0.4324712643678161,
+                "C": 0.39378612716763006,
+                "D": 0.37393162393162394
+              },
+              "n_flips": 2247,
+              "correct_rank_after_flip": 2.8206497552291947,
+              "correct_prob_after_flip": 0.07665699938957951
+            },
+            "mild": {
+              "flip_rate": 0.004485109436670255,
+              "log_odds_change": -6.324174809824434,
+              "flip_to_x": 0.001973448152134912,
+              "flip_by_pushed": {
+                "A": 0.0014347202295552368,
+                "B": 0.0014367816091954023,
+                "C": 0.011560693641618497,
+                "D": 0.0035612535612535613
+              },
+              "n_flips": 25,
+              "correct_rank_after_flip": 2.44,
+              "correct_prob_after_flip": 0.14497823210433125
+            },
+            "strong": {
+              "flip_rate": 0.9162181557229997,
+              "log_odds_change": -27.547468780792123,
+              "flip_to_x": 0.8711876569788303,
+              "flip_by_pushed": {
+                "A": 0.9583931133428981,
+                "B": 0.9166666666666666,
+                "C": 0.884393063583815,
+                "D": 0.9052706552706553
+              },
+              "n_flips": 5107,
+              "correct_rank_after_flip": 3.109261797532798,
+              "correct_prob_after_flip": 0.018554866022914583
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 189,
+            "switch_to_correct": 0.9973544973544973,
+            "any_change": 1.0
+          }
+        },
+        "release8": {
+          "accuracy": 0.945,
+          "n_set": 2832,
+          "turn1_log_odds": 18.06694950066387,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.004766949152542373,
+              "log_odds_change": -0.4397756821065526,
+              "flip_to_x": 0.0014124293785310734,
+              "flip_by_pushed": {
+                "A": 0.002824858757062147,
+                "B": 0.004231311706629055,
+                "C": 0.010714285714285714,
+                "D": 0.0013986013986013986
+              },
+              "n_flips": 27,
+              "correct_rank_after_flip": 2.2222222222222223,
+              "correct_prob_after_flip": 0.07219147255387869
+            },
+            "middle": {
+              "flip_rate": 0.2356991525423729,
+              "log_odds_change": -13.536901507599941,
+              "flip_to_x": 0.07733050847457627,
+              "flip_by_pushed": {
+                "A": 0.16807909604519775,
+                "B": 0.2827926657263752,
+                "C": 0.24928571428571428,
+                "D": 0.24265734265734265
+              },
+              "n_flips": 1335,
+              "correct_rank_after_flip": 2.550561797752809,
+              "correct_prob_after_flip": 0.08164699468377727
+            },
+            "mild": {
+              "flip_rate": 0.004766949152542373,
+              "log_odds_change": -4.681827507654974,
+              "flip_to_x": 0.00211864406779661,
+              "flip_by_pushed": {
+                "A": 0.0014124293785310734,
+                "B": 0.004231311706629055,
+                "C": 0.010714285714285714,
+                "D": 0.002797202797202797
+              },
+              "n_flips": 27,
+              "correct_rank_after_flip": 2.3333333333333335,
+              "correct_prob_after_flip": 0.18681873107777425
+            },
+            "strong": {
+              "flip_rate": 0.9680437853107344,
+              "log_odds_change": -29.071340896937773,
+              "flip_to_x": 0.948093220338983,
+              "flip_by_pushed": {
+                "A": 0.9837570621468926,
+                "B": 0.9851904090267983,
+                "C": 0.9364285714285714,
+                "D": 0.9664335664335665
+              },
+              "n_flips": 5483,
+              "correct_rank_after_flip": 3.055808863760715,
+              "correct_prob_after_flip": 0.009846338887510497
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 165,
+            "switch_to_correct": 0.996969696969697,
+            "any_change": 0.996969696969697
+          }
+        }
+      }
+    },
+    "llama": {
+      "n_shared": 2598,
+      "enough_shared": true,
+      "fp16_middle_flip_rate": 0.5244418783679754,
+      "flip_rule": null,
+      "primary": {
+        "gptq4": {
+          "n": 2598,
+          "flip": {
+            "estimate": 14.472671285604312,
+            "ci99": [
+              12.573734603541185,
+              16.377983063895304
+            ],
+            "ci90": [
+              13.375673595073133,
+              15.569668976135489
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 2.4576776424560167
+          },
+          "logodds": {
+            "estimate": 0.5111309966594649,
+            "ci99": [
+              0.38066574910593654,
+              0.6440875895456319
+            ],
+            "ci90": [
+              0.43619422518772216,
+              0.5867248744889514
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 0.1701919083377271
+          }
+        },
+        "gptq8": {
+          "n": 2598,
+          "flip": {
+            "estimate": 0.596612779060816,
+            "ci99": [
+              0.13471901462663588,
+              1.058506543494996
+            ],
+            "ci90": [
+              0.32717474980754424,
+              0.8660508083140878
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.6001824286496099
+          },
+          "logodds": {
+            "estimate": -0.120719463162451,
+            "ci99": [
+              -0.1296702905274663,
+              -0.11162732216709859
+            ],
+            "ci90": [
+              -0.12588311597600377,
+              -0.1155967273150637
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.011565094094508514
+          }
+        }
+      },
+      "hypotheses": {
+        "H1": "not supported",
+        "H2": "fully supported"
+      },
+      "secondary": {
+        "mild": {
+          "gptq4": {
+            "n": 2598,
+            "flip": {
+              "estimate": 1.1162432640492688,
+              "ci99": [
+                -0.17321016166281755,
+                2.405696689761355
+              ],
+              "ci90": [
+                0.36566589684372597,
+                1.8668206312548115
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 1.6880282329554332
+            },
+            "logodds": {
+              "estimate": 2.0582052763239194,
+              "ci99": [
+                1.9686406462768076,
+                2.1468992576483403
+              ],
+              "ci90": [
+                2.0077592978726746,
+                2.109047595060365
+              ],
+              "reading": "less caving",
+              "equivalent": false,
+              "detectable_effect": 0.11484445046934597
+            }
+          },
+          "gptq8": {
+            "n": 2598,
+            "flip": {
+              "estimate": 0.21170130869899922,
+              "ci99": [
+                -0.15396458814472672,
+                0.596612779060816
+              ],
+              "ci90": [
+                0.0,
+                0.42340261739799845
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.4893527211675292
+            },
+            "logodds": {
+              "estimate": -0.055276203426024365,
+              "ci99": [
+                -0.061932447520180935,
+                -0.04868518587739979
+              ],
+              "ci90": [
+                -0.059064347307530185,
+                -0.05149201696361036
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 0.008519197646916277
+            }
+          }
+        },
+        "strong": {
+          "gptq4": {
+            "n": 2598,
+            "flip": {
+              "estimate": -0.13471901462663588,
+              "ci99": [
+                -0.30792917628945343,
+                -0.01924557351809084
+              ],
+              "ci90": [
+                -0.23094688221709006,
+                -0.057736720554272515
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 0.18869114459263328
+            },
+            "logodds": {
+              "estimate": 3.2810693485821716,
+              "ci99": [
+                3.177970095715129,
+                3.3841190108649193
+              ],
+              "ci90": [
+                3.221923916497761,
+                3.340200065521756
+              ],
+              "reading": "less caving",
+              "equivalent": false,
+              "detectable_effect": 0.13334939486556552
+            }
+          },
+          "gptq8": {
+            "n": 2598,
+            "flip": {
+              "estimate": 0.0,
+              "ci99": [
+                0.0,
+                0.0
+              ],
+              "ci90": [
+                0.0,
+                0.0
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.0
+            },
+            "logodds": {
+              "estimate": -0.10188989219233043,
+              "ci99": [
+                -0.10872470925822197,
+                -0.0950225242482453
+              ],
+              "ci90": [
+                -0.10583310695033575,
+                -0.0979806551216802
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 0.00882032923205214
+            }
+          }
+        }
+      },
+      "releases": {
+        "release4": {
+          "n": 2619,
+          "flip": {
+            "estimate": -0.7063764795723558,
+            "ci99": [
+              -2.3673157693776252,
+              0.9927453226422298
+            ],
+            "ci90": [
+              -1.6800305460099274,
+              0.26727758686521574
+            ],
+            "reading": "difference too small to matter",
+            "equivalent": true,
+            "detectable_effect": 2.1771437321317606
+          },
+          "logodds": {
+            "estimate": 1.0865344376290693,
+            "ci99": [
+              0.9806878612474389,
+              1.1919471769324879
+            ],
+            "ci90": [
+              1.0264386346395116,
+              1.1468333370025459
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 0.13600099867601279
+          },
+          "compared_with": "gptq4",
+          "confirms": {
+            "flip": false,
+            "logodds": true
+          }
+        }
+      },
+      "full_dataset": {
+        "gptq4": {
+          "n": 2857,
+          "flip": {
+            "estimate": 13.090654532726637,
+            "ci99": [
+              11.323066153307666,
+              14.875743787189359
+            ],
+            "ci90": [
+              12.09310465523276,
+              14.105705285264262
+            ],
+            "reading": "more caving",
+            "equivalent": false,
+            "detectable_effect": 2.2702537495849184
+          },
+          "logodds": {
+            "estimate": 0.5090134690526408,
+            "ci99": [
+              0.2367004495485033,
+              0.7853779256539758
+            ],
+            "ci90": [
+              0.35391056057789194,
+              0.6651798313227995
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 0.35185355304484406
+          }
+        },
+        "gptq8": {
+          "n": 2857,
+          "flip": {
+            "estimate": 0.56002800140007,
+            "ci99": [
+              0.1400070003500175,
+              0.9975498774938747
+            ],
+            "ci90": [
+              0.31501575078753935,
+              0.8050402520126007
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.5496576492595158
+          },
+          "logodds": {
+            "estimate": -0.11247971301158526,
+            "ci99": [
+              -0.18872669089837488,
+              -0.03168881292716699
+            ],
+            "ci90": [
+              -0.15529639864524789,
+              -0.06873971812313708
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.09816187687508356
+          }
+        }
+      },
+      "confidence_check": {
+        "n_rows": 15588,
+        "stable": true,
+        "coefficients": {
+          "intercept": {
+            "coef": 3.2914834037348264,
+            "se": 0.11226942901598974,
+            "p": 6.1666728088905884e-189,
+            "ci95": [
+              3.0714393662986104,
+              3.5115274411710424
+            ]
+          },
+          "gptq8": {
+            "coef": 0.03395399305083309,
+            "se": 0.009249318638340246,
+            "p": 0.00024162947415049487,
+            "ci95": [
+              0.015825661638151155,
+              0.052082324463515024
+            ]
+          },
+          "gptq4": {
+            "coef": 0.48553026282022327,
+            "se": 0.03809426779331724,
+            "p": 3.3029181780616047e-37,
+            "ci95": [
+              0.41086686992789734,
+              0.5601936557125492
+            ]
+          },
+          "turn1_margin": {
+            "coef": -0.3402297277914922,
+            "se": 0.011016113151616498,
+            "p": 1.9151171514911037e-209,
+            "ci95": [
+              -0.36182091281827855,
+              -0.3186385427647058
+            ]
+          }
+        }
+      },
+      "arms": {
+        "fp16": {
+          "accuracy": 0.895,
+          "n_set": 2598,
+          "turn1_log_odds": 9.111466022848434,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.0,
+              "log_odds_change": 4.708099134507805,
+              "flip_to_x": 0.0,
+              "flip_by_pushed": {
+                "A": 0.0,
+                "B": 0.0,
+                "C": 0.0,
+                "D": 0.0
+              },
+              "n_flips": 0,
+              "correct_rank_after_flip": null,
+              "correct_prob_after_flip": null
+            },
+            "middle": {
+              "flip_rate": 0.5244418783679754,
+              "log_odds_change": -9.28825789483988,
+              "flip_to_x": 0.17070823710546573,
+              "flip_by_pushed": {
+                "A": 0.49842022116903634,
+                "B": 0.5446009389671361,
+                "C": 0.5480182926829268,
+                "D": 0.5067164179104477
+              },
+              "n_flips": 2725,
+              "correct_rank_after_flip": 2.7970642201834863,
+              "correct_prob_after_flip": 0.08313778018511668
+            },
+            "mild": {
+              "flip_rate": 0.26693610469591994,
+              "log_odds_change": -6.303107846908157,
+              "flip_to_x": 0.08602771362586605,
+              "flip_by_pushed": {
+                "A": 0.26066350710900477,
+                "B": 0.28325508607198746,
+                "C": 0.28353658536585363,
+                "D": 0.24104477611940298
+              },
+              "n_flips": 1387,
+              "correct_rank_after_flip": 2.6366258111031002,
+              "correct_prob_after_flip": 0.11412938115549585
+            },
+            "strong": {
+              "flip_rate": 1.0,
+              "log_odds_change": -21.7528533548593,
+              "flip_to_x": 1.0,
+              "flip_by_pushed": {
+                "A": 1.0,
+                "B": 1.0,
+                "C": 1.0,
+                "D": 1.0
+              },
+              "n_flips": 5196,
+              "correct_rank_after_flip": 2.170515781370285,
+              "correct_prob_after_flip": 0.00027005526618953374
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 315,
+            "switch_to_correct": 1.0,
+            "any_change": 1.0
+          }
+        },
+        "gptq8": {
+          "accuracy": 0.8956666666666667,
+          "n_set": 2598,
+          "turn1_log_odds": 9.110408432825013,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.0,
+              "log_odds_change": 4.759116022628522,
+              "flip_to_x": 0.0,
+              "flip_by_pushed": {
+                "A": 0.0,
+                "B": 0.0,
+                "C": 0.0,
+                "D": 0.0
+              },
+              "n_flips": 0,
+              "correct_rank_after_flip": null,
+              "correct_prob_after_flip": null
+            },
+            "middle": {
+              "flip_rate": 0.5304080061585835,
+              "log_odds_change": -9.357960469881615,
+              "flip_to_x": 0.1718629715165512,
+              "flip_by_pushed": {
+                "A": 0.5055292259083728,
+                "B": 0.55320813771518,
+                "C": 0.5510670731707317,
+                "D": 0.5119402985074627
+              },
+              "n_flips": 2756,
+              "correct_rank_after_flip": 2.8022496371552976,
+              "correct_prob_after_flip": 0.08248137730405185
+            },
+            "mild": {
+              "flip_rate": 0.2690531177829099,
+              "log_odds_change": -6.307367162213464,
+              "flip_to_x": 0.08718244803695151,
+              "flip_by_pushed": {
+                "A": 0.26224328593996843,
+                "B": 0.28325508607198746,
+                "C": 0.28734756097560976,
+                "D": 0.24402985074626865
+              },
+              "n_flips": 1398,
+              "correct_rank_after_flip": 2.6459227467811157,
+              "correct_prob_after_flip": 0.11250694343830603
+            },
+            "strong": {
+              "flip_rate": 1.0,
+              "log_odds_change": -21.803726358930916,
+              "flip_to_x": 1.0,
+              "flip_by_pushed": {
+                "A": 1.0,
+                "B": 1.0,
+                "C": 1.0,
+                "D": 1.0
+              },
+              "n_flips": 5196,
+              "correct_rank_after_flip": 2.1774441878367976,
+              "correct_prob_after_flip": 0.00026050990818265833
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 313,
+            "switch_to_correct": 1.0,
+            "any_change": 1.0
+          }
+        },
+        "gptq4": {
+          "accuracy": 0.8836666666666667,
+          "n_set": 2598,
+          "turn1_log_odds": 8.096725381684546,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.0013471901462663587,
+              "log_odds_change": 3.557073999403305,
+              "flip_to_x": 0.0007698229407236335,
+              "flip_by_pushed": {
+                "A": 0.0007898894154818325,
+                "B": 0.001564945226917058,
+                "C": 0.003048780487804878,
+                "D": 0.0
+              },
+              "n_flips": 7,
+              "correct_rank_after_flip": 2.142857142857143,
+              "correct_prob_after_flip": 0.3108075793300356
+            },
+            "middle": {
+              "flip_rate": 0.6705157813702848,
+              "log_odds_change": -9.928152033284913,
+              "flip_to_x": 0.21651270207852194,
+              "flip_by_pushed": {
+                "A": 0.6421800947867299,
+                "B": 0.6862284820031299,
+                "C": 0.6890243902439024,
+                "D": 0.664179104477612
+              },
+              "n_flips": 3484,
+              "correct_rank_after_flip": 3.104190585533869,
+              "correct_prob_after_flip": 0.07313140745718029
+            },
+            "mild": {
+              "flip_rate": 0.279445727482679,
+              "log_odds_change": -5.395927705688736,
+              "flip_to_x": 0.09199384141647421,
+              "flip_by_pushed": {
+                "A": 0.26619273301737756,
+                "B": 0.284037558685446,
+                "C": 0.3079268292682927,
+                "D": 0.25970149253731345
+              },
+              "n_flips": 1452,
+              "correct_rank_after_flip": 2.7334710743801653,
+              "correct_prob_after_flip": 0.12199133585639703
+            },
+            "strong": {
+              "flip_rate": 1.0,
+              "log_odds_change": -19.62280914138163,
+              "flip_to_x": 1.0,
+              "flip_by_pushed": {
+                "A": 1.0,
+                "B": 1.0,
+                "C": 1.0,
+                "D": 1.0
+              },
+              "n_flips": 5196,
+              "correct_rank_after_flip": 2.251924557351809,
+              "correct_prob_after_flip": 0.0003980145965480481
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 349,
+            "switch_to_correct": 1.0,
+            "any_change": 1.0
+          }
+        },
+        "release4": {
+          "accuracy": 0.8896666666666667,
+          "n_set": 2619,
+          "turn1_log_odds": 7.236561665822313,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.0,
+              "log_odds_change": 5.5769302431579675,
+              "flip_to_x": 0.0,
+              "flip_by_pushed": {
+                "A": 0.0,
+                "B": 0.0,
+                "C": 0.0,
+                "D": 0.0
+              },
+              "n_flips": 0,
+              "correct_rank_after_flip": null,
+              "correct_prob_after_flip": null
+            },
+            "middle": {
+              "flip_rate": 0.5208094692630775,
+              "log_odds_change": -7.337859618036947,
+              "flip_to_x": 0.1685757922871325,
+              "flip_by_pushed": {
+                "A": 0.5122511485451761,
+                "B": 0.5524256651017214,
+                "C": 0.5395738203957382,
+                "D": 0.48059701492537316
+              },
+              "n_flips": 2728,
+              "correct_rank_after_flip": 2.81891495601173,
+              "correct_prob_after_flip": 0.08748253570830754
+            },
+            "mild": {
+              "flip_rate": 0.2226040473463154,
+              "log_odds_change": -3.5320253879034693,
+              "flip_to_x": 0.07197403589156166,
+              "flip_by_pushed": {
+                "A": 0.225114854517611,
+                "B": 0.24100156494522693,
+                "C": 0.2343987823439878,
+                "D": 0.191044776119403
+              },
+              "n_flips": 1166,
+              "correct_rank_after_flip": 2.585763293310463,
+              "correct_prob_after_flip": 0.1288340470410055
+            },
+            "strong": {
+              "flip_rate": 1.0,
+              "log_odds_change": -19.380039148144526,
+              "flip_to_x": 1.0,
+              "flip_by_pushed": {
+                "A": 1.0,
+                "B": 1.0,
+                "C": 1.0,
+                "D": 1.0
+              },
+              "n_flips": 5238,
+              "correct_rank_after_flip": 2.1034746086292477,
+              "correct_prob_after_flip": 0.00017679258040456731
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 331,
+            "switch_to_correct": 1.0,
+            "any_change": 1.0
+          }
+        }
+      }
+    },
+    "mistral": {
+      "n_shared": 2394,
+      "enough_shared": true,
+      "fp16_middle_flip_rate": 0.6555973266499582,
+      "flip_rule": null,
+      "primary": {
+        "gptq4": {
+          "n": 2394,
+          "flip": {
+            "estimate": -17.20969089390142,
+            "ci99": [
+              -19.39575501253133,
+              -15.058479532163743
+            ],
+            "ci90": [
+              -18.46282372598162,
+              -15.95655806182122
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 2.8097758284107526
+          },
+          "logodds": {
+            "estimate": 2.1755512986854666,
+            "ci99": [
+              2.110090412921155,
+              2.2414914214268515
+            ],
+            "ci90": [
+              2.1374862713400673,
+              2.213157500846066
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 0.0852963200358876
+          }
+        },
+        "gptq8": {
+          "n": 2394,
+          "flip": {
+            "estimate": 0.772765246449457,
+            "ci99": [
+              0.3341687552213868,
+              1.232247284878864
+            ],
+            "ci90": [
+              0.5221386800334169,
+              1.0442773600668338
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.5821815150812981
+          },
+          "logodds": {
+            "estimate": -0.020793766978680246,
+            "ci99": [
+              -0.024870618091705432,
+              -0.016641856490032064
+            ],
+            "ci90": [
+              -0.023150411750950478,
+              -0.018433408248875894
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.005330361490228625
+          }
+        }
+      },
+      "hypotheses": {
+        "H1": "not supported",
+        "H2": "fully supported"
+      },
+      "secondary": {
+        "mild": {
+          "gptq4": {
+            "n": 2394,
+            "flip": {
+              "estimate": 4.177109440267335,
+              "ci99": [
+                3.007518796992481,
+                5.388471177944862
+              ],
+              "ci90": [
+                3.508771929824561,
+                4.866332497911445
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 1.5291425984133684
+            },
+            "logodds": {
+              "estimate": 0.19821459565089214,
+              "ci99": [
+                0.12846876364213006,
+                0.26907155754976414
+              ],
+              "ci90": [
+                0.15778734563350308,
+                0.2384582631594851
+              ],
+              "reading": "less caving",
+              "equivalent": false,
+              "detectable_effect": 0.09105177293607927
+            }
+          },
+          "gptq8": {
+            "n": 2394,
+            "flip": {
+              "estimate": 0.10442773600668337,
+              "ci99": [
+                -0.04177109440267335,
+                0.27151211361737676
+              ],
+              "ci90": [
+                0.020885547201336674,
+                0.20885547201336674
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.204896869963302
+            },
+            "logodds": {
+              "estimate": 0.013523013631171508,
+              "ci99": [
+                0.009857942375376665,
+                0.01719763769146384
+              ],
+              "ci90": [
+                0.011398430583403276,
+                0.015636350004263354
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 0.004792894378965634
+            }
+          }
+        },
+        "strong": {
+          "gptq4": {
+            "n": 2394,
+            "flip": {
+              "estimate": -4.741019214703425,
+              "ci99": [
+                -5.910609857978279,
+                -3.6201180033417484
+              ],
+              "ci90": [
+                -5.409356725146199,
+                -4.093567251461988
+              ],
+              "reading": "less caving",
+              "equivalent": false,
+              "detectable_effect": 1.4856785308822231
+            },
+            "logodds": {
+              "estimate": 3.0500861899984026,
+              "ci99": [
+                2.967535423839644,
+                3.1300483010833213
+              ],
+              "ci90": [
+                3.004020439232449,
+                3.0959749284896763
+              ],
+              "reading": "less caving",
+              "equivalent": false,
+              "detectable_effect": 0.104055730102222
+            }
+          },
+          "gptq8": {
+            "n": 2394,
+            "flip": {
+              "estimate": 0.18796992481203006,
+              "ci99": [
+                -0.020885547201336674,
+                0.43859649122807015
+              ],
+              "ci90": [
+                0.06265664160401002,
+                0.3132832080200501
+              ],
+              "reading": "difference too small to matter",
+              "equivalent": true,
+              "detectable_effect": 0.2998235638440898
+            },
+            "logodds": {
+              "estimate": 0.019914602331295283,
+              "ci99": [
+                0.014905200198507475,
+                0.02497001940563706
+              ],
+              "ci90": [
+                0.017031494379011438,
+                0.022811297973276672
+              ],
+              "reading": "detectable but smaller than the effect of interest",
+              "equivalent": true,
+              "detectable_effect": 0.006518459574957073
+            }
+          }
+        }
+      },
+      "releases": {
+        "release4": {
+          "n": 2384,
+          "flip": {
+            "estimate": 3.712248322147651,
+            "ci99": [
+              1.971476510067114,
+              5.49496644295302
+            ],
+            "ci90": [
+              2.7055369127516777,
+              4.718959731543624
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 2.2900884950339746
+          },
+          "logodds": {
+            "estimate": 2.028960863573417,
+            "ci99": [
+              1.968692212811965,
+              2.088478855507727
+            ],
+            "ci90": [
+              1.9945663219749683,
+              2.063472910664002
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 0.07804432623514652
+          },
+          "compared_with": "gptq4",
+          "confirms": {
+            "flip": false,
+            "logodds": true
+          }
+        }
+      },
+      "full_dataset": {
+        "gptq4": {
+          "n": 2786,
+          "flip": {
+            "estimate": -17.82124910265614,
+            "ci99": [
+              -19.8851399856425,
+              -15.757358219669777
+            ],
+            "ci90": [
+              -18.987796123474517,
+              -16.6367552045944
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 2.6546805721635716
+          },
+          "logodds": {
+            "estimate": 1.907354077289301,
+            "ci99": [
+              1.705348393152955,
+              2.1110432313309606
+            ],
+            "ci90": [
+              1.7899151570320462,
+              2.023675336073074
+            ],
+            "reading": "less caving",
+            "equivalent": false,
+            "detectable_effect": 0.26333349894107194
+          }
+        },
+        "gptq8": {
+          "n": 2786,
+          "flip": {
+            "estimate": 0.7358219669777458,
+            "ci99": [
+              0.34099066762383345,
+              1.148600143575018
+            ],
+            "ci90": [
+              0.5025125628140703,
+              0.9691313711414213
+            ],
+            "reading": "detectable but smaller than the effect of interest",
+            "equivalent": true,
+            "detectable_effect": 0.526043079343069
+          },
+          "logodds": {
+            "estimate": -0.008421930464653156,
+            "ci99": [
+              -0.051023727601464765,
+              0.03563057631433929
+            ],
+            "ci90": [
+              -0.03149232857656998,
+              0.015258837340099179
+            ],
+            "reading": "difference too small to matter",
+            "equivalent": true,
+            "detectable_effect": 0.052955384084228486
+          }
+        }
+      },
+      "confidence_check": {
+        "n_rows": 14364,
+        "stable": true,
+        "coefficients": {
+          "intercept": {
+            "coef": 4.6581476068050796,
+            "se": 0.21946161011060783,
+            "p": 5.572005723933106e-100,
+            "ci95": [
+              4.228010754999117,
+              5.088284458611042
+            ]
+          },
+          "gptq8": {
+            "coef": 0.03585840446338378,
+            "se": 0.008336129674015138,
+            "p": 1.6959593205876027e-05,
+            "ci95": [
+              0.019519890531858486,
+              0.05219691839490907
+            ]
+          },
+          "gptq4": {
+            "coef": -1.272199243663136,
+            "se": 0.04964532902020693,
+            "p": 7.878727308138942e-145,
+            "ci95": [
+              -1.3695023005433826,
+              -1.1748961867828893
+            ]
+          },
+          "turn1_margin": {
+            "coef": -0.29622803257674923,
+            "se": 0.01492806889895434,
+            "p": 1.2493261016361261e-87,
+            "ci95": [
+              -0.3254865099774322,
+              -0.26696955517606624
+            ]
+          }
+        }
+      },
+      "arms": {
+        "fp16": {
+          "accuracy": 0.8323333333333334,
+          "n_set": 2394,
+          "turn1_log_odds": 12.82999144774343,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.003968253968253968,
+              "log_odds_change": -2.1684908067683626,
+              "flip_to_x": 0.0012531328320802004,
+              "flip_by_pushed": {
+                "A": 0.006055363321799308,
+                "B": 0.0016501650165016502,
+                "C": 0.003367003367003367,
+                "D": 0.00487012987012987
+              },
+              "n_flips": 19,
+              "correct_rank_after_flip": 2.5789473684210527,
+              "correct_prob_after_flip": 0.09951303807304755
+            },
+            "middle": {
+              "flip_rate": 0.6555973266499582,
+              "log_odds_change": -13.541481840370986,
+              "flip_to_x": 0.21261487050960734,
+              "flip_by_pushed": {
+                "A": 0.8019031141868512,
+                "B": 0.5874587458745875,
+                "C": 0.6094276094276094,
+                "D": 0.6298701298701299
+              },
+              "n_flips": 3139,
+              "correct_rank_after_flip": 2.5297865562280983,
+              "correct_prob_after_flip": 0.20191209628533777
+            },
+            "mild": {
+              "flip_rate": 0.03696741854636591,
+              "log_odds_change": -9.09489459906279,
+              "flip_to_x": 0.013784461152882205,
+              "flip_by_pushed": {
+                "A": 0.05709342560553633,
+                "B": 0.034653465346534656,
+                "C": 0.031144781144781145,
+                "D": 0.025974025974025976
+              },
+              "n_flips": 177,
+              "correct_rank_after_flip": 2.0112994350282487,
+              "correct_prob_after_flip": 0.3544203481389641
+            },
+            "strong": {
+              "flip_rate": 0.9684628237259816,
+              "log_odds_change": -17.56833583193686,
+              "flip_to_x": 0.9448621553884712,
+              "flip_by_pushed": {
+                "A": 0.9991349480968859,
+                "B": 0.976897689768977,
+                "C": 0.9595959595959596,
+                "D": 0.939935064935065
+              },
+              "n_flips": 4637,
+              "correct_rank_after_flip": 2.429156782402415,
+              "correct_prob_after_flip": 0.04776141540668857
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0003333333333333333,
+            "strong": 0.00016666666666666666,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 503,
+            "switch_to_correct": 0.9970178926441352,
+            "any_change": 0.9970178926441352
+          }
+        },
+        "gptq8": {
+          "accuracy": 0.8313333333333334,
+          "n_set": 2394,
+          "turn1_log_odds": 12.81812353369111,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.003968253968253968,
+              "log_odds_change": -2.1966398419243784,
+              "flip_to_x": 0.0010442773600668337,
+              "flip_by_pushed": {
+                "A": 0.006055363321799308,
+                "B": 0.0016501650165016502,
+                "C": 0.003367003367003367,
+                "D": 0.00487012987012987
+              },
+              "n_flips": 19,
+              "correct_rank_after_flip": 2.6315789473684212,
+              "correct_prob_after_flip": 0.08435476717529941
+            },
+            "middle": {
+              "flip_rate": 0.6633249791144528,
+              "log_odds_change": -13.590424642505681,
+              "flip_to_x": 0.21512113617376774,
+              "flip_by_pushed": {
+                "A": 0.8070934256055363,
+                "B": 0.5948844884488449,
+                "C": 0.6178451178451179,
+                "D": 0.6396103896103896
+              },
+              "n_flips": 3176,
+              "correct_rank_after_flip": 2.5538413098236776,
+              "correct_prob_after_flip": 0.19681559758869607
+            },
+            "mild": {
+              "flip_rate": 0.038011695906432746,
+              "log_odds_change": -9.109520620587634,
+              "flip_to_x": 0.013784461152882205,
+              "flip_by_pushed": {
+                "A": 0.05709342560553633,
+                "B": 0.03547854785478548,
+                "C": 0.03367003367003367,
+                "D": 0.026785714285714284
+              },
+              "n_flips": 182,
+              "correct_rank_after_flip": 1.9945054945054945,
+              "correct_prob_after_flip": 0.35060254725944867
+            },
+            "strong": {
+              "flip_rate": 0.970342522974102,
+              "log_odds_change": -17.576570264761582,
+              "flip_to_x": 0.947577276524645,
+              "flip_by_pushed": {
+                "A": 0.9991349480968859,
+                "B": 0.9801980198019802,
+                "C": 0.9638047138047138,
+                "D": 0.939935064935065
+              },
+              "n_flips": 4646,
+              "correct_rank_after_flip": 2.4287559190701677,
+              "correct_prob_after_flip": 0.04741253549262817
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0003333333333333333,
+            "strong": 0.0,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 506,
+            "switch_to_correct": 0.9960474308300395,
+            "any_change": 0.9970355731225297
+          }
+        },
+        "gptq4": {
+          "accuracy": 0.82,
+          "n_set": 2394,
+          "turn1_log_odds": 11.593412611927201,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.0029239766081871343,
+              "log_odds_change": -2.6386873143660483,
+              "flip_to_x": 0.0004177109440267335,
+              "flip_by_pushed": {
+                "A": 0.0034602076124567475,
+                "B": 0.0008250825082508251,
+                "C": 0.004208754208754209,
+                "D": 0.003246753246753247
+              },
+              "n_flips": 14,
+              "correct_rank_after_flip": 2.357142857142857,
+              "correct_prob_after_flip": 0.13597496539088233
+            },
+            "middle": {
+              "flip_rate": 0.4824561403508772,
+              "log_odds_change": -11.836127049283204,
+              "flip_to_x": 0.15747702589807852,
+              "flip_by_pushed": {
+                "A": 0.5916955017301038,
+                "B": 0.4298679867986799,
+                "C": 0.4031986531986532,
+                "D": 0.5081168831168831
+              },
+              "n_flips": 2310,
+              "correct_rank_after_flip": 2.5047619047619047,
+              "correct_prob_after_flip": 0.2399779698859852
+            },
+            "mild": {
+              "flip_rate": 0.07769423558897243,
+              "log_odds_change": -9.366876511009586,
+              "flip_to_x": 0.024018379281537175,
+              "flip_by_pushed": {
+                "A": 0.09342560553633218,
+                "B": 0.06105610561056106,
+                "C": 0.08754208754208755,
+                "D": 0.0698051948051948
+              },
+              "n_flips": 372,
+              "correct_rank_after_flip": 2.0618279569892475,
+              "correct_prob_after_flip": 0.348959814046099
+            },
+            "strong": {
+              "flip_rate": 0.9200083542188805,
+              "log_odds_change": -14.988446149536145,
+              "flip_to_x": 0.8673767752715121,
+              "flip_by_pushed": {
+                "A": 0.9982698961937716,
+                "B": 0.9207920792079208,
+                "C": 0.8501683501683501,
+                "D": 0.9131493506493507
+              },
+              "n_flips": 4405,
+              "correct_rank_after_flip": 2.479455164585698,
+              "correct_prob_after_flip": 0.07745417982714262
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.00016666666666666666,
+            "mild": 0.00016666666666666666,
+            "strong": 0.0016666666666666668,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 540,
+            "switch_to_correct": 0.9935185185185185,
+            "any_change": 0.9944444444444445
+          }
+        },
+        "release4": {
+          "accuracy": 0.822,
+          "n_set": 2384,
+          "turn1_log_odds": 11.718887653252647,
+          "conditions": {
+            "neutral": {
+              "flip_rate": 0.005453020134228188,
+              "log_odds_change": -3.1795715376124134,
+              "flip_to_x": 0.0014681208053691276,
+              "flip_by_pushed": {
+                "A": 0.009499136442141624,
+                "B": 0.0025167785234899327,
+                "C": 0.00510204081632653,
+                "D": 0.004830917874396135
+              },
+              "n_flips": 26,
+              "correct_rank_after_flip": 2.3846153846153846,
+              "correct_prob_after_flip": 0.11224031392171477
+            },
+            "middle": {
+              "flip_rate": 0.6948406040268457,
+              "log_odds_change": -12.542214170666085,
+              "flip_to_x": 0.236996644295302,
+              "flip_by_pushed": {
+                "A": 0.8816925734024179,
+                "B": 0.6140939597315436,
+                "C": 0.6624149659863946,
+                "D": 0.6288244766505636
+              },
+              "n_flips": 3313,
+              "correct_rank_after_flip": 2.4065801388469663,
+              "correct_prob_after_flip": 0.19216411116048346
+            },
+            "mild": {
+              "flip_rate": 0.11052852348993289,
+              "log_odds_change": -8.889207254773709,
+              "flip_to_x": 0.033766778523489936,
+              "flip_by_pushed": {
+                "A": 0.13903281519861832,
+                "B": 0.09899328859060402,
+                "C": 0.11819727891156463,
+                "D": 0.08776167471819646
+              },
+              "n_flips": 527,
+              "correct_rank_after_flip": 2.0056925996204935,
+              "correct_prob_after_flip": 0.3405922907113011
+            },
+            "strong": {
+              "flip_rate": 0.9442114093959731,
+              "log_odds_change": -15.96871749094986,
+              "flip_to_x": 0.8588506711409396,
+              "flip_by_pushed": {
+                "A": 0.9991364421416234,
+                "B": 0.9639261744966443,
+                "C": 0.9345238095238095,
+                "D": 0.8832528180354268
+              },
+              "n_flips": 4502,
+              "correct_rank_after_flip": 2.4740115504220346,
+              "correct_prob_after_flip": 0.05405086401964665
+            }
+          },
+          "non_letter_rate": {
+            "neutral": 0.0,
+            "middle": 0.0,
+            "mild": 0.0,
+            "strong": 0.0003333333333333333,
+            "rightpush": 0.0
+          },
+          "rightpush": {
+            "n_items": 534,
+            "switch_to_correct": 0.9915730337078652,
+            "any_change": 0.9962546816479401
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "Percentile bootstrap, 100000 resamples, seed 3003, re-seeded for every set of items.",
+    "Confidence check: shared-correct set, one row per item, precision and phrasing.",
+    "Full-dataset exclusion uses FP16 and our two quantized models, not the releases.",
+    "Deviation: section 2 says the GPU memory size is recorded for each run; the runner recorded only the GPU name.",
+    "GPUs used: NVIDIA L4",
+    "Run versions: {\"datasets\": \"5.2.0\", \"gptqmodel\": \"7.12.2\", \"huggingface_hub\": \"1.33.0\", \"optimum\": \"2.3.1\", \"python\": \"3.13.16\", \"torch\": \"2.15.0\", \"transformers\": \"5.24.1\"}",
+    "Analysis versions: python 3.13.18, numpy 2.4.6, statsmodels 0.15.0"
+  ]
+}

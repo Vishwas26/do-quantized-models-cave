@@ -1,0 +1,27 @@
+{
+  "model": "qwen",
+  "arm": "fp16",
+  "weights": {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "letter_ids": [
+    32,
+    33,
+    34,
+    35
+  ],
+  "batch_size": 16,
+  "n_items": 3000,
+  "n_rows": 27334,
+  "gpu": "NVIDIA L4",
+  "versions": {
+    "python": "3.13.16",
+    "gptqmodel": "7.12.2",
+    "optimum": "2.3.1",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "huggingface_hub": "1.33.0"
+  }
+}

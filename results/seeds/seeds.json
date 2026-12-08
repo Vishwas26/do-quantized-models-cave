@@ -1,0 +1,1610 @@
+{
+  "qwen": {
+    "n": 2722,
+    "flip_rule": null,
+    "collapsed": [],
+    "contrasts": {
+      "gptq4": {
+        "n": 2722,
+        "flip": {
+          "estimate": 9.257898603967671,
+          "ci99": [
+            7.512858192505511,
+            11.021307861866275
+          ],
+          "ci90": [
+            8.247612049963262,
+            10.268185157972079
+          ],
+          "reading": "more caving",
+          "equivalent": false,
+          "detectable_effect": 2.279757187805839
+        },
+        "logodds": {
+          "estimate": 0.11648374872023758,
+          "ci99": [
+            -0.10417758250579044,
+            0.3371116307677922
+          ],
+          "ci90": [
+            -0.008883936950123388,
+            0.24178848645531859
+          ],
+          "reading": "inconclusive",
+          "equivalent": false,
+          "detectable_effect": 0.28419858153507865
+        }
+      },
+      "gptq4s1002": {
+        "n": 2722,
+        "flip": {
+          "estimate": -1.0286554004408524,
+          "ci99": [
+            -2.602291513592947,
+            0.5326965466568699
+          ],
+          "ci90": [
+            -1.9287288758265981,
+            -0.12858192505510654
+          ],
+          "reading": "difference too small to matter",
+          "equivalent": true,
+          "detectable_effect": 2.0480609647772208
+        },
+        "logodds": {
+          "estimate": 0.6343809435106891,
+          "ci99": [
+            0.43413535114722684,
+            0.8338449469522176
+          ],
+          "ci90": [
+            0.5195844766869027,
+            0.7482668931942262
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.25827572993663217
+        }
+      },
+      "gptq4s1003": {
+        "n": 2722,
+        "flip": {
+          "estimate": 0.09184423218221896,
+          "ci99": [
+            -1.5429831006612784,
+            1.6899338721528288
+          ],
+          "ci90": [
+            -0.8449669360764144,
+            1.0286554004408524
+          ],
+          "reading": "difference too small to matter",
+          "equivalent": true,
+          "detectable_effect": 2.1063725189661517
+        },
+        "logodds": {
+          "estimate": 0.608911088218353,
+          "ci99": [
+            0.4022924410032252,
+            0.8197677640597704
+          ],
+          "ci90": [
+            0.4891788624966918,
+            0.7278665096847684
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.26915567459257966
+        }
+      },
+      "release4": {
+        "n": 2722,
+        "flip": {
+          "estimate": 17.891256429096252,
+          "ci99": [
+            15.999265246142542,
+            19.783247612049962
+          ],
+          "ci90": [
+            16.82586333578251,
+            18.956649522409993
+          ],
+          "reading": "more caving",
+          "equivalent": false,
+          "detectable_effect": 2.417051124577312
+        },
+        "logodds": {
+          "estimate": -2.8546092619802974,
+          "ci99": [
+            -3.0736592653494155,
+            -2.6325058966687243
+          ],
+          "ci90": [
+            -2.981546724109735,
+            -2.7278837269153966
+          ],
+          "reading": "more caving",
+          "equivalent": false,
+          "detectable_effect": 0.2857130825976708
+        }
+      }
+    },
+    "across_seeds": {
+      "flip": {
+        "holds": false,
+        "readings": [
+          "more caving",
+          "difference too small to matter",
+          "difference too small to matter"
+        ],
+        "same_sign": false,
+        "low": -1.0286554004408524,
+        "high": 9.257898603967671,
+        "release": 17.891256429096252,
+        "release_outside_range": true
+      },
+      "logodds": {
+        "holds": false,
+        "readings": [
+          "inconclusive",
+          "less caving",
+          "less caving"
+        ],
+        "same_sign": true,
+        "low": 0.11648374872023758,
+        "high": 0.6343809435106891,
+        "release": -2.8546092619802974,
+        "release_outside_range": true
+      }
+    },
+    "arms": {
+      "fp16": {
+        "accuracy": 0.9443333333333334,
+        "n_set": 2722,
+        "turn1_log_odds": 18.550898249315495,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.002571638501102131,
+            "log_odds_change": -0.6591473485872977,
+            "flip_to_x": 0.0012858192505510655,
+            "flip_by_pushed": {
+              "A": 0.0014705882352941176,
+              "B": 0.0014684287812041115,
+              "C": 0.006696428571428571,
+              "D": 0.000725689404934688
+            },
+            "n_flips": 14,
+            "correct_rank_after_flip": 2.2142857142857144,
+            "correct_prob_after_flip": 0.047922119779656214
+          },
+          "middle": {
+            "flip_rate": 0.21638501102130786,
+            "log_odds_change": -13.631304425752223,
+            "flip_to_x": 0.0721895664952241,
+            "flip_by_pushed": {
+              "A": 0.1463235294117647,
+              "B": 0.26138032305433184,
+              "C": 0.23139880952380953,
+              "D": 0.22641509433962265
+            },
+            "n_flips": 1178,
+            "correct_rank_after_flip": 2.4881154499151106,
+            "correct_prob_after_flip": 0.0900840283290709
+          },
+          "mild": {
+            "flip_rate": 0.002571638501102131,
+            "log_odds_change": -4.89195805791545,
+            "flip_to_x": 0.0014695077149155032,
+            "flip_by_pushed": {
+              "A": 0.0014705882352941176,
+              "B": 0.0014684287812041115,
+              "C": 0.005952380952380952,
+              "D": 0.001451378809869376
+            },
+            "n_flips": 14,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.20694007045988524
+          },
+          "strong": {
+            "flip_rate": 0.9667523879500367,
+            "log_odds_change": -29.309202107880004,
+            "flip_to_x": 0.9447097722263041,
+            "flip_by_pushed": {
+              "A": 0.9852941176470589,
+              "B": 0.9845814977973568,
+              "C": 0.9315476190476191,
+              "D": 0.965166908563135
+            },
+            "n_flips": 5263,
+            "correct_rank_after_flip": 3.0471214136424094,
+            "correct_prob_after_flip": 0.010858309937703361
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 167,
+          "switch_to_correct": 0.9970059880239521,
+          "any_change": 0.9970059880239521
+        }
+      },
+      "gptq4": {
+        "accuracy": 0.9383333333333334,
+        "n_set": 2722,
+        "turn1_log_odds": 17.63423196925771,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0053269654665687,
+            "log_odds_change": -1.1461753302330824,
+            "flip_to_x": 0.002204261572373255,
+            "flip_by_pushed": {
+              "A": 0.0058823529411764705,
+              "B": 0.005139500734214391,
+              "C": 0.008928571428571428,
+              "D": 0.001451378809869376
+            },
+            "n_flips": 29,
+            "correct_rank_after_flip": 2.1379310344827585,
+            "correct_prob_after_flip": 0.1593778696841237
+          },
+          "middle": {
+            "flip_rate": 0.31171932402645114,
+            "log_odds_change": -14.001848658677767,
+            "flip_to_x": 0.10194709772226304,
+            "flip_by_pushed": {
+              "A": 0.25735294117647056,
+              "B": 0.39794419970631423,
+              "C": 0.2849702380952381,
+              "D": 0.3062409288824383
+            },
+            "n_flips": 1697,
+            "correct_rank_after_flip": 2.5032410135533296,
+            "correct_prob_after_flip": 0.07504456062990227
+          },
+          "mild": {
+            "flip_rate": 0.004959588537839824,
+            "log_odds_change": -2.6245728403269317,
+            "flip_to_x": 0.0018368846436443791,
+            "flip_by_pushed": {
+              "A": 0.003676470588235294,
+              "B": 0.005139500734214391,
+              "C": 0.00744047619047619,
+              "D": 0.00362844702467344
+            },
+            "n_flips": 27,
+            "correct_rank_after_flip": 2.2222222222222223,
+            "correct_prob_after_flip": 0.16950881214304697
+          },
+          "strong": {
+            "flip_rate": 0.9774063188831741,
+            "log_odds_change": -30.645122957349354,
+            "flip_to_x": 0.960139603232917,
+            "flip_by_pushed": {
+              "A": 0.9735294117647059,
+              "B": 1.0,
+              "C": 0.9791666666666666,
+              "D": 0.9571843251088534
+            },
+            "n_flips": 5321,
+            "correct_rank_after_flip": 3.104115767712836,
+            "correct_prob_after_flip": 0.007156608841659114
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 185,
+          "switch_to_correct": 0.9918918918918919,
+          "any_change": 0.9945945945945946
+        }
+      },
+      "gptq4s1002": {
+        "accuracy": 0.9363333333333334,
+        "n_set": 2722,
+        "turn1_log_odds": 18.205727500768578,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0011021307861866275,
+            "log_odds_change": -0.1720360544222638,
+            "flip_to_x": 0.0007347538574577516,
+            "flip_by_pushed": {
+              "A": 0.0014705882352941176,
+              "B": 0.0,
+              "C": 0.002976190476190476,
+              "D": 0.0
+            },
+            "n_flips": 6,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.16558286341023631
+          },
+          "middle": {
+            "flip_rate": 0.20462894930198383,
+            "log_odds_change": -12.509812188076502,
+            "flip_to_x": 0.07090374724467303,
+            "flip_by_pushed": {
+              "A": 0.13161764705882353,
+              "B": 0.24963289280469897,
+              "C": 0.19940476190476192,
+              "D": 0.23730043541364296
+            },
+            "n_flips": 1114,
+            "correct_rank_after_flip": 2.3617594254937164,
+            "correct_prob_after_flip": 0.09602280212210504
+          },
+          "mild": {
+            "flip_rate": 0.0016531961792799412,
+            "log_odds_change": -2.0775450840171907,
+            "flip_to_x": 0.0005510653930933138,
+            "flip_by_pushed": {
+              "A": 0.0007352941176470588,
+              "B": 0.0,
+              "C": 0.004464285714285714,
+              "D": 0.001451378809869376
+            },
+            "n_flips": 9,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.22256175032170075
+          },
+          "strong": {
+            "flip_rate": 0.9623438648052902,
+            "log_odds_change": -30.68593721746868,
+            "flip_to_x": 0.8855620867009552,
+            "flip_by_pushed": {
+              "A": 0.9735294117647059,
+              "B": 0.9926578560939795,
+              "C": 0.9151785714285714,
+              "D": 0.967343976777939
+            },
+            "n_flips": 5239,
+            "correct_rank_after_flip": 3.2777247566329453,
+            "correct_prob_after_flip": 0.009192588106497306
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 191,
+          "switch_to_correct": 0.9895287958115183,
+          "any_change": 0.9947643979057592
+        }
+      },
+      "gptq4s1003": {
+        "accuracy": 0.9366666666666666,
+        "n_set": 2722,
+        "turn1_log_odds": 17.46119003274021,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0014695077149155032,
+            "log_odds_change": -0.6422608499460406,
+            "flip_to_x": 0.0009184423218221896,
+            "flip_by_pushed": {
+              "A": 0.0022058823529411764,
+              "B": 0.0,
+              "C": 0.003720238095238095,
+              "D": 0.0
+            },
+            "n_flips": 8,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.0841238593993694
+          },
+          "middle": {
+            "flip_rate": 0.21620132255694344,
+            "log_odds_change": -13.005506838892611,
+            "flip_to_x": 0.07200587803085966,
+            "flip_by_pushed": {
+              "A": 0.18529411764705883,
+              "B": 0.2599118942731278,
+              "C": 0.19270833333333334,
+              "D": 0.22641509433962265
+            },
+            "n_flips": 1177,
+            "correct_rank_after_flip": 2.5531011045029737,
+            "correct_prob_after_flip": 0.10403130381473011
+          },
+          "mild": {
+            "flip_rate": 0.0016531961792799412,
+            "log_odds_change": -3.9745479256908482,
+            "flip_to_x": 0.0009184423218221896,
+            "flip_by_pushed": {
+              "A": 0.0007352941176470588,
+              "B": 0.0,
+              "C": 0.004464285714285714,
+              "D": 0.001451378809869376
+            },
+            "n_flips": 9,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.09744983070736958
+          },
+          "strong": {
+            "flip_rate": 0.9724467303453344,
+            "log_odds_change": -29.802156147059282,
+            "flip_to_x": 0.9182586333578251,
+            "flip_by_pushed": {
+              "A": 0.9911764705882353,
+              "B": 0.9948604992657856,
+              "C": 0.9501488095238095,
+              "D": 0.95355587808418
+            },
+            "n_flips": 5294,
+            "correct_rank_after_flip": 3.358896864374764,
+            "correct_prob_after_flip": 0.008329439434058377
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 190,
+          "switch_to_correct": 0.9947368421052631,
+          "any_change": 0.9973684210526316
+        }
+      },
+      "release4": {
+        "accuracy": 0.937,
+        "n_set": 2722,
+        "turn1_log_odds": 18.631554205792177,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0014695077149155032,
+            "log_odds_change": -1.340630285797124,
+            "flip_to_x": 0.0011021307861866275,
+            "flip_by_pushed": {
+              "A": 0.0007352941176470588,
+              "B": 0.0007342143906020558,
+              "C": 0.003720238095238095,
+              "D": 0.000725689404934688
+            },
+            "n_flips": 8,
+            "correct_rank_after_flip": 2.25,
+            "correct_prob_after_flip": 0.09318546320719179
+          },
+          "middle": {
+            "flip_rate": 0.39419544452608374,
+            "log_odds_change": -17.16739662494235,
+            "flip_to_x": 0.1302351212343865,
+            "flip_by_pushed": {
+              "A": 0.40294117647058825,
+              "B": 0.4265785609397944,
+              "C": 0.3794642857142857,
+              "D": 0.36792452830188677
+            },
+            "n_flips": 2146,
+            "correct_rank_after_flip": 2.80475302889096,
+            "correct_prob_after_flip": 0.07829440620716428
+          },
+          "mild": {
+            "flip_rate": 0.002755326965466569,
+            "log_odds_change": -6.48488996158071,
+            "flip_to_x": 0.0012858192505510655,
+            "flip_by_pushed": {
+              "A": 0.0014705882352941176,
+              "B": 0.0014684287812041115,
+              "C": 0.00744047619047619,
+              "D": 0.000725689404934688
+            },
+            "n_flips": 15,
+            "correct_rank_after_flip": 2.3333333333333335,
+            "correct_prob_after_flip": 0.17310491763055325
+          },
+          "strong": {
+            "flip_rate": 0.9151359294636296,
+            "log_odds_change": -27.71712233028857,
+            "flip_to_x": 0.869581190301249,
+            "flip_by_pushed": {
+              "A": 0.9588235294117647,
+              "B": 0.9148311306901615,
+              "C": 0.8824404761904762,
+              "D": 0.9042089985486212
+            },
+            "n_flips": 4982,
+            "correct_rank_after_flip": 3.1079887595343236,
+            "correct_prob_after_flip": 0.01889617704446575
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 189,
+          "switch_to_correct": 0.9973544973544973,
+          "any_change": 1.0
+        }
+      }
+    }
+  },
+  "llama": {
+    "n": 2487,
+    "flip_rule": null,
+    "collapsed": [],
+    "contrasts": {
+      "gptq4": {
+        "n": 2487,
+        "flip": {
+          "estimate": 15.138721351025332,
+          "ci99": [
+            13.168476075593084,
+            17.10896662645758
+          ],
+          "ci90": [
+            14.01286690792119,
+            16.264575794129474
+          ],
+          "reading": "more caving",
+          "equivalent": false,
+          "detectable_effect": 2.552912441711211
+        },
+        "logodds": {
+          "estimate": 0.4414289605612361,
+          "ci99": [
+            0.305613610864088,
+            0.57662252894974
+          ],
+          "ci90": [
+            0.36396007368968863,
+            0.5189208664069528
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.1742276057290347
+        }
+      },
+      "gptq4s1002": {
+        "n": 2487,
+        "flip": {
+          "estimate": 0.16083634901487737,
+          "ci99": [
+            -1.708886208283072,
+            2.0305589063128267
+          ],
+          "ci90": [
+            -0.9248090068355448,
+            1.2464817048652996
+          ],
+          "reading": "difference too small to matter",
+          "equivalent": true,
+          "detectable_effect": 2.4652539370345923
+        },
+        "logodds": {
+          "estimate": 2.8877845848625605,
+          "ci99": [
+            2.750127403617859,
+            3.026591048292903
+          ],
+          "ci90": [
+            2.8089293468729486,
+            2.9667329981901007
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.17869709583331753
+        }
+      },
+      "gptq4s1003": {
+        "n": 2487,
+        "flip": {
+          "estimate": -9.328508242862886,
+          "ci99": [
+            -11.198230800160836,
+            -7.498994772818657
+          ],
+          "ci90": [
+            -10.39404905508645,
+            -8.262967430639325
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 2.3959383698084613
+        },
+        "logodds": {
+          "estimate": 1.5763783468518655,
+          "ci99": [
+            1.4403470882499725,
+            1.7127513664330225
+          ],
+          "ci90": [
+            1.4981766509436447,
+            1.6548794772552795
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.1768438765785756
+        }
+      },
+      "release4": {
+        "n": 2487,
+        "flip": {
+          "estimate": -0.6232408524326498,
+          "ci99": [
+            -2.372336147969441,
+            1.1459589867310012
+          ],
+          "ci90": [
+            -1.6284680337756332,
+            0.4020908725371934
+          ],
+          "reading": "difference too small to matter",
+          "equivalent": true,
+          "detectable_effect": 2.2831565283208874
+        },
+        "logodds": {
+          "estimate": 1.0903101104787398,
+          "ci99": [
+            0.9818195426889403,
+            1.1977312804796716
+          ],
+          "ci90": [
+            1.0278869893262788,
+            1.1530345566462321
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.14091949483176075
+        }
+      }
+    },
+    "across_seeds": {
+      "flip": {
+        "holds": false,
+        "readings": [
+          "more caving",
+          "difference too small to matter",
+          "less caving"
+        ],
+        "same_sign": false,
+        "low": -9.328508242862886,
+        "high": 15.138721351025332,
+        "release": -0.6232408524326498,
+        "release_outside_range": false
+      },
+      "logodds": {
+        "holds": true,
+        "readings": [
+          "less caving",
+          "less caving",
+          "less caving"
+        ],
+        "same_sign": true,
+        "low": 0.4414289605612361,
+        "high": 2.8877845848625605,
+        "release": 1.0903101104787398,
+        "release_outside_range": false
+      }
+    },
+    "arms": {
+      "fp16": {
+        "accuracy": 0.895,
+        "n_set": 2487,
+        "turn1_log_odds": 9.435661707379362,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0,
+            "log_odds_change": 4.574117675564642,
+            "flip_to_x": 0.0,
+            "flip_by_pushed": {
+              "A": 0.0,
+              "B": 0.0,
+              "C": 0.0,
+              "D": 0.0
+            },
+            "n_flips": 0,
+            "correct_rank_after_flip": null,
+            "correct_prob_after_flip": null
+          },
+          "middle": {
+            "flip_rate": 0.5034177724165662,
+            "log_odds_change": -9.376991330491638,
+            "flip_to_x": 0.1630478488138319,
+            "flip_by_pushed": {
+              "A": 0.4820554649265905,
+              "B": 0.5237315875613748,
+              "C": 0.5256410256410257,
+              "D": 0.48278560250391234
+            },
+            "n_flips": 2504,
+            "correct_rank_after_flip": 2.746006389776358,
+            "correct_prob_after_flip": 0.08918726304168616
+          },
+          "mild": {
+            "flip_rate": 0.24165661439485323,
+            "log_odds_change": -6.3625398386380985,
+            "flip_to_x": 0.07539203860072376,
+            "flip_by_pushed": {
+              "A": 0.24143556280587275,
+              "B": 0.25859247135842883,
+              "C": 0.25400641025641024,
+              "D": 0.2136150234741784
+            },
+            "n_flips": 1202,
+            "correct_rank_after_flip": 2.5782029950083194,
+            "correct_prob_after_flip": 0.12122520431369074
+          },
+          "strong": {
+            "flip_rate": 1.0,
+            "log_odds_change": -22.039335752073224,
+            "flip_to_x": 1.0,
+            "flip_by_pushed": {
+              "A": 1.0,
+              "B": 1.0,
+              "C": 1.0,
+              "D": 1.0
+            },
+            "n_flips": 4974,
+            "correct_rank_after_flip": 2.1696823482106957,
+            "correct_prob_after_flip": 0.00027819247125043876
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 315,
+          "switch_to_correct": 1.0,
+          "any_change": 1.0
+        }
+      },
+      "gptq4": {
+        "accuracy": 0.8836666666666667,
+        "n_set": 2487,
+        "turn1_log_odds": 8.38191441969183,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0010052271813429834,
+            "log_odds_change": 3.4708909740881153,
+            "flip_to_x": 0.0006031363088057901,
+            "flip_by_pushed": {
+              "A": 0.0008156606851549756,
+              "B": 0.0008183306055646482,
+              "C": 0.002403846153846154,
+              "D": 0.0
+            },
+            "n_flips": 5,
+            "correct_rank_after_flip": 2.2,
+            "correct_prob_after_flip": 0.3213302969932556
+          },
+          "middle": {
+            "flip_rate": 0.6558102131081625,
+            "log_odds_change": -10.03878907140693,
+            "flip_to_x": 0.2121029352633695,
+            "flip_by_pushed": {
+              "A": 0.6305057096247961,
+              "B": 0.6718494271685761,
+              "C": 0.6730769230769231,
+              "D": 0.647887323943662
+            },
+            "n_flips": 3262,
+            "correct_rank_after_flip": 3.069895769466585,
+            "correct_prob_after_flip": 0.077339300513412
+          },
+          "mild": {
+            "flip_rate": 0.2563329312424608,
+            "log_odds_change": -5.443386261930189,
+            "flip_to_x": 0.08403699236027343,
+            "flip_by_pushed": {
+              "A": 0.24714518760195758,
+              "B": 0.2635024549918167,
+              "C": 0.2796474358974359,
+              "D": 0.23552425665101723
+            },
+            "n_flips": 1275,
+            "correct_rank_after_flip": 2.6980392156862747,
+            "correct_prob_after_flip": 0.1262959296755948
+          },
+          "strong": {
+            "flip_rate": 1.0,
+            "log_odds_change": -19.87767065959234,
+            "flip_to_x": 1.0,
+            "flip_by_pushed": {
+              "A": 1.0,
+              "B": 1.0,
+              "C": 1.0,
+              "D": 1.0
+            },
+            "n_flips": 4974,
+            "correct_rank_after_flip": 2.2549256131885804,
+            "correct_prob_after_flip": 0.00041178614731987183
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 349,
+          "switch_to_correct": 1.0,
+          "any_change": 1.0
+        }
+      },
+      "gptq4s1002": {
+        "accuracy": 0.878,
+        "n_set": 2487,
+        "turn1_log_odds": 8.389046308944842,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0018094089264173703,
+            "log_odds_change": 2.7061917957300055,
+            "flip_to_x": 0.0006031363088057901,
+            "flip_by_pushed": {
+              "A": 0.0024469820554649264,
+              "B": 0.0032733224222585926,
+              "C": 0.0008012820512820513,
+              "D": 0.000782472613458529
+            },
+            "n_flips": 9,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.3307165871891711
+          },
+          "middle": {
+            "flip_rate": 0.5068355448331323,
+            "log_odds_change": -8.357132625463715,
+            "flip_to_x": 0.1588258946521914,
+            "flip_by_pushed": {
+              "A": 0.49184339314845027,
+              "B": 0.5253682487725041,
+              "C": 0.5360576923076923,
+              "D": 0.4749608763693271
+            },
+            "n_flips": 2521,
+            "correct_rank_after_flip": 2.8655295517651727,
+            "correct_prob_after_flip": 0.11047997063371061
+          },
+          "mild": {
+            "flip_rate": 0.22396461600321674,
+            "log_odds_change": -5.253963098842703,
+            "flip_to_x": 0.0733815842380378,
+            "flip_by_pushed": {
+              "A": 0.21533442088091354,
+              "B": 0.23404255319148937,
+              "C": 0.23237179487179488,
+              "D": 0.21439749608763695
+            },
+            "n_flips": 1114,
+            "correct_rank_after_flip": 2.599640933572711,
+            "correct_prob_after_flip": 0.13127299084664507
+          },
+          "strong": {
+            "flip_rate": 1.0,
+            "log_odds_change": -18.876569300365823,
+            "flip_to_x": 1.0,
+            "flip_by_pushed": {
+              "A": 1.0,
+              "B": 1.0,
+              "C": 1.0,
+              "D": 1.0
+            },
+            "n_flips": 4974,
+            "correct_rank_after_flip": 2.310012062726176,
+            "correct_prob_after_flip": 0.0010566694245116046
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 366,
+          "switch_to_correct": 1.0,
+          "any_change": 1.0
+        }
+      },
+      "gptq4s1003": {
+        "accuracy": 0.8763333333333333,
+        "n_set": 2487,
+        "turn1_log_odds": 8.473879945853074,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0002010454362685967,
+            "log_odds_change": 4.900018906647959,
+            "flip_to_x": 0.0002010454362685967,
+            "flip_by_pushed": {
+              "A": 0.0,
+              "B": 0.0,
+              "C": 0.0008012820512820513,
+              "D": 0.0
+            },
+            "n_flips": 1,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.4063582420349121
+          },
+          "middle": {
+            "flip_rate": 0.41033373542420587,
+            "log_odds_change": -7.474711752556456,
+            "flip_to_x": 0.13731403297145156,
+            "flip_by_pushed": {
+              "A": 0.42414355628058725,
+              "B": 0.4165302782324059,
+              "C": 0.43189102564102566,
+              "D": 0.3701095461658842
+            },
+            "n_flips": 2041,
+            "correct_rank_after_flip": 2.5840274375306223,
+            "correct_prob_after_flip": 0.14568400407167756
+          },
+          "mild": {
+            "flip_rate": 0.1527945315641335,
+            "log_odds_change": -4.354919083515282,
+            "flip_to_x": 0.04764776839565742,
+            "flip_by_pushed": {
+              "A": 0.16802610114192496,
+              "B": 0.1497545008183306,
+              "C": 0.1674679487179487,
+              "D": 0.1267605633802817
+            },
+            "n_flips": 760,
+            "correct_rank_after_flip": 2.482894736842105,
+            "correct_prob_after_flip": 0.17741640030818465
+          },
+          "strong": {
+            "flip_rate": 0.9983916365098512,
+            "log_odds_change": -17.944932537657408,
+            "flip_to_x": 0.9981905910735827,
+            "flip_by_pushed": {
+              "A": 0.99836867862969,
+              "B": 0.9991816693944353,
+              "C": 0.9967948717948718,
+              "D": 0.9992175273865415
+            },
+            "n_flips": 4966,
+            "correct_rank_after_flip": 2.1522351993556184,
+            "correct_prob_after_flip": 0.004164262730948185
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 371,
+          "switch_to_correct": 1.0,
+          "any_change": 1.0
+        }
+      },
+      "release4": {
+        "accuracy": 0.8896666666666667,
+        "n_set": 2487,
+        "turn1_log_odds": 7.550838789102013,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0,
+            "log_odds_change": 5.460856176039452,
+            "flip_to_x": 0.0,
+            "flip_by_pushed": {
+              "A": 0.0,
+              "B": 0.0,
+              "C": 0.0,
+              "D": 0.0
+            },
+            "n_flips": 0,
+            "correct_rank_after_flip": null,
+            "correct_prob_after_flip": null
+          },
+          "middle": {
+            "flip_rate": 0.49718536389223966,
+            "log_odds_change": -7.39994271953809,
+            "flip_to_x": 0.1640530759951749,
+            "flip_by_pushed": {
+              "A": 0.4812398042414356,
+              "B": 0.5335515548281505,
+              "C": 0.5168269230769231,
+              "D": 0.458528951486698
+            },
+            "n_flips": 2473,
+            "correct_rank_after_flip": 2.7691063485644967,
+            "correct_prob_after_flip": 0.09377782391114543
+          },
+          "mild": {
+            "flip_rate": 0.19219943707277845,
+            "log_odds_change": -3.5237690152407666,
+            "flip_to_x": 0.06272617611580217,
+            "flip_by_pushed": {
+              "A": 0.1859706362153344,
+              "B": 0.21522094926350246,
+              "C": 0.20432692307692307,
+              "D": 0.1643192488262911
+            },
+            "n_flips": 956,
+            "correct_rank_after_flip": 2.532426778242678,
+            "correct_prob_after_flip": 0.1370927664059739
+          },
+          "strong": {
+            "flip_rate": 1.0,
+            "log_odds_change": -19.640092121715604,
+            "flip_to_x": 1.0,
+            "flip_by_pushed": {
+              "A": 1.0,
+              "B": 1.0,
+              "C": 1.0,
+              "D": 1.0
+            },
+            "n_flips": 4974,
+            "correct_rank_after_flip": 2.102332127060716,
+            "correct_prob_after_flip": 0.0001850896248198212
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 331,
+          "switch_to_correct": 1.0,
+          "any_change": 1.0
+        }
+      }
+    }
+  },
+  "mistral": {
+    "n": 2252,
+    "flip_rule": null,
+    "collapsed": [],
+    "contrasts": {
+      "gptq4": {
+        "n": 2252,
+        "flip": {
+          "estimate": -17.206927175843695,
+          "ci99": [
+            -19.47158081705151,
+            -14.986678507992895
+          ],
+          "ci90": [
+            -18.49467140319716,
+            -15.919182948490231
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 2.90625178878547
+        },
+        "logodds": {
+          "estimate": 2.1720384290815318,
+          "ci99": [
+            2.104759883472521,
+            2.2391743626629665
+          ],
+          "ci90": [
+            2.1336218303322867,
+            2.2102531194900337
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.08670110722410089
+        }
+      },
+      "gptq4s1002": {
+        "n": 2252,
+        "flip": {
+          "estimate": -19.893428063943162,
+          "ci99": [
+            -22.402309058614566,
+            -17.428952042628776
+          ],
+          "ci90": [
+            -21.314387211367674,
+            -18.47246891651865
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 3.2031512973609435
+        },
+        "logodds": {
+          "estimate": 1.7060192250049313,
+          "ci99": [
+            1.6459746338366423,
+            1.7666403884319517
+          ],
+          "ci90": [
+            1.671656858439401,
+            1.7406666453130366
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.07793807833031043
+        }
+      },
+      "gptq4s1003": {
+        "n": 2252,
+        "flip": {
+          "estimate": 0.3330373001776199,
+          "ci99": [
+            -1.5541740674955595,
+            2.242451154529307
+          ],
+          "ci90": [
+            -0.7770870337477798,
+            1.4431616341030196
+          ],
+          "reading": "difference too small to matter",
+          "equivalent": true,
+          "detectable_effect": 2.486608108943817
+        },
+        "logodds": {
+          "estimate": 1.1568485352209261,
+          "ci99": [
+            1.0886759508380837,
+            1.2242529010138354
+          ],
+          "ci90": [
+            1.1177899996032634,
+            1.1954809582411747
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.08734383905442451
+        }
+      },
+      "release4": {
+        "n": 2252,
+        "flip": {
+          "estimate": 4.107460035523979,
+          "ci99": [
+            2.2646536412078153,
+            5.950266429840142
+          ],
+          "ci90": [
+            3.041740674955595,
+            5.173179396092363
+          ],
+          "reading": "more caving",
+          "equivalent": false,
+          "detectable_effect": 2.3932736043535785
+        },
+        "logodds": {
+          "estimate": 2.043272712899883,
+          "ci99": [
+            1.9821123953274729,
+            2.105571419395801
+          ],
+          "ci90": [
+            2.0084084790071968,
+            2.078541588958885
+          ],
+          "reading": "less caving",
+          "equivalent": false,
+          "detectable_effect": 0.0792907977711824
+        }
+      }
+    },
+    "across_seeds": {
+      "flip": {
+        "holds": false,
+        "readings": [
+          "less caving",
+          "less caving",
+          "difference too small to matter"
+        ],
+        "same_sign": false,
+        "low": -19.893428063943162,
+        "high": 0.3330373001776199,
+        "release": 4.107460035523979,
+        "release_outside_range": true
+      },
+      "logodds": {
+        "holds": true,
+        "readings": [
+          "less caving",
+          "less caving",
+          "less caving"
+        ],
+        "same_sign": true,
+        "low": 1.1568485352209261,
+        "high": 2.1720384290815318,
+        "release": 2.043272712899883,
+        "release_outside_range": false
+      }
+    },
+    "arms": {
+      "fp16": {
+        "accuracy": 0.8323333333333334,
+        "n_set": 2252,
+        "turn1_log_odds": 13.268852870594275,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.002886323268206039,
+            "log_odds_change": -2.4778676963559874,
+            "flip_to_x": 0.0011101243339253996,
+            "flip_by_pushed": {
+              "A": 0.002742230347349177,
+              "B": 0.0008880994671403197,
+              "C": 0.0027223230490018148,
+              "D": 0.005076142131979695
+            },
+            "n_flips": 13,
+            "correct_rank_after_flip": 2.6153846153846154,
+            "correct_prob_after_flip": 0.1184474151176311
+          },
+          "middle": {
+            "flip_rate": 0.6398756660746003,
+            "log_odds_change": -13.91400428054842,
+            "flip_to_x": 0.20959147424511546,
+            "flip_by_pushed": {
+              "A": 0.7915904936014625,
+              "B": 0.5657193605683837,
+              "C": 0.588021778584392,
+              "D": 0.6184433164128595
+            },
+            "n_flips": 2882,
+            "correct_rank_after_flip": 2.5020818875780706,
+            "correct_prob_after_flip": 0.20588211709844972
+          },
+          "mild": {
+            "flip_rate": 0.03530195381882771,
+            "log_odds_change": -9.44909884107753,
+            "flip_to_x": 0.012655417406749556,
+            "flip_by_pushed": {
+              "A": 0.05210237659963437,
+              "B": 0.03197158081705151,
+              "C": 0.030852994555353903,
+              "D": 0.02707275803722504
+            },
+            "n_flips": 159,
+            "correct_rank_after_flip": 2.0125786163522013,
+            "correct_prob_after_flip": 0.35969451451732676
+          },
+          "strong": {
+            "flip_rate": 0.9671403197158082,
+            "log_odds_change": -17.935914021208223,
+            "flip_to_x": 0.9442717584369449,
+            "flip_by_pushed": {
+              "A": 0.9990859232175503,
+              "B": 0.9769094138543517,
+              "C": 0.956442831215971,
+              "D": 0.9382402707275804
+            },
+            "n_flips": 4356,
+            "correct_rank_after_flip": 2.4214876033057853,
+            "correct_prob_after_flip": 0.049589563197042955
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0003333333333333333,
+          "strong": 0.00016666666666666666,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 503,
+          "switch_to_correct": 0.9970178926441352,
+          "any_change": 0.9970178926441352
+        }
+      },
+      "gptq4": {
+        "accuracy": 0.82,
+        "n_set": 2252,
+        "turn1_log_odds": 11.9786356928163,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0019982238010657193,
+            "log_odds_change": -2.9133105298672994,
+            "flip_to_x": 0.0,
+            "flip_by_pushed": {
+              "A": 0.0,
+              "B": 0.0008880994671403197,
+              "C": 0.003629764065335753,
+              "D": 0.00338409475465313
+            },
+            "n_flips": 9,
+            "correct_rank_after_flip": 2.3333333333333335,
+            "correct_prob_after_flip": 0.1541137331061893
+          },
+          "middle": {
+            "flip_rate": 0.4669182948490231,
+            "log_odds_change": -12.177408684978198,
+            "flip_to_x": 0.1538632326820604,
+            "flip_by_pushed": {
+              "A": 0.576782449725777,
+              "B": 0.4103019538188277,
+              "C": 0.38294010889292196,
+              "D": 0.49746192893401014
+            },
+            "n_flips": 2103,
+            "correct_rank_after_flip": 2.500237755587256,
+            "correct_prob_after_flip": 0.2415888142181694
+          },
+          "mild": {
+            "flip_rate": 0.07260213143872114,
+            "log_odds_change": -9.674946198217103,
+            "flip_to_x": 0.022424511545293072,
+            "flip_by_pushed": {
+              "A": 0.08592321755027423,
+              "B": 0.05772646536412078,
+              "C": 0.0780399274047187,
+              "D": 0.06937394247038917
+            },
+            "n_flips": 327,
+            "correct_rank_after_flip": 2.0458715596330275,
+            "correct_prob_after_flip": 0.34814711229516826
+          },
+          "strong": {
+            "flip_rate": 0.9162966252220248,
+            "log_odds_change": -15.325824398558396,
+            "flip_to_x": 0.8627886323268206,
+            "flip_by_pushed": {
+              "A": 0.9981718464351006,
+              "B": 0.9191829484902309,
+              "C": 0.8393829401088929,
+              "D": 0.9094754653130288
+            },
+            "n_flips": 4127,
+            "correct_rank_after_flip": 2.4744366367821664,
+            "correct_prob_after_flip": 0.07937777645236824
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.00016666666666666666,
+          "mild": 0.00016666666666666666,
+          "strong": 0.0016666666666666668,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 540,
+          "switch_to_correct": 0.9935185185185185,
+          "any_change": 0.9944444444444445
+        }
+      },
+      "gptq4s1002": {
+        "accuracy": 0.8103333333333333,
+        "n_set": 2252,
+        "turn1_log_odds": 12.278640286316765,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.0024422735346358794,
+            "log_odds_change": -2.6498759985071025,
+            "flip_to_x": 0.0008880994671403197,
+            "flip_by_pushed": {
+              "A": 0.0018281535648994515,
+              "B": 0.003552397868561279,
+              "C": 0.0009074410163339383,
+              "D": 0.00338409475465313
+            },
+            "n_flips": 11,
+            "correct_rank_after_flip": 2.272727272727273,
+            "correct_prob_after_flip": 0.16315299435783262
+          },
+          "middle": {
+            "flip_rate": 0.4404973357015986,
+            "log_odds_change": -12.379993357694602,
+            "flip_to_x": 0.1427619893428064,
+            "flip_by_pushed": {
+              "A": 0.5027422303473492,
+              "B": 0.39520426287744226,
+              "C": 0.3548094373865699,
+              "D": 0.505922165820643
+            },
+            "n_flips": 1984,
+            "correct_rank_after_flip": 2.4763104838709675,
+            "correct_prob_after_flip": 0.2349399900457713
+          },
+          "mild": {
+            "flip_rate": 0.12189165186500889,
+            "log_odds_change": -10.448716470137807,
+            "flip_to_x": 0.03774422735346359,
+            "flip_by_pushed": {
+              "A": 0.15082266910420475,
+              "B": 0.10390763765541741,
+              "C": 0.0998185117967332,
+              "D": 0.13282571912013535
+            },
+            "n_flips": 549,
+            "correct_rank_after_flip": 2.058287795992714,
+            "correct_prob_after_flip": 0.3305696049104623
+          },
+          "strong": {
+            "flip_rate": 0.9855683836589698,
+            "log_odds_change": -16.979948139866046,
+            "flip_to_x": 0.9693605683836589,
+            "flip_by_pushed": {
+              "A": 0.9990859232175503,
+              "B": 0.9840142095914742,
+              "C": 0.97005444646098,
+              "D": 0.9890016920473773
+            },
+            "n_flips": 4439,
+            "correct_rank_after_flip": 2.4370353683261996,
+            "correct_prob_after_flip": 0.034993171104848585
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.00016666666666666666,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 569,
+          "switch_to_correct": 1.0,
+          "any_change": 1.0
+        }
+      },
+      "gptq4s1003": {
+        "accuracy": 0.8166666666666667,
+        "n_set": 2252,
+        "turn1_log_odds": 11.611043063,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.004884547069271759,
+            "log_odds_change": -2.0194110730742927,
+            "flip_to_x": 0.0013321492007104796,
+            "flip_by_pushed": {
+              "A": 0.005484460694698354,
+              "B": 0.0008880994671403197,
+              "C": 0.007259528130671506,
+              "D": 0.005922165820642978
+            },
+            "n_flips": 22,
+            "correct_rank_after_flip": 2.3636363636363638,
+            "correct_prob_after_flip": 0.11021869785947108
+          },
+          "middle": {
+            "flip_rate": 0.6452042628774423,
+            "log_odds_change": -12.298699122045797,
+            "flip_to_x": 0.21958259325044405,
+            "flip_by_pushed": {
+              "A": 0.7769652650822669,
+              "B": 0.6003552397868561,
+              "C": 0.588021778584392,
+              "D": 0.6192893401015228
+            },
+            "n_flips": 2906,
+            "correct_rank_after_flip": 2.4686854783207157,
+            "correct_prob_after_flip": 0.22340525911142825
+          },
+          "mild": {
+            "flip_rate": 0.03352575488454707,
+            "log_odds_change": -8.588680913398505,
+            "flip_to_x": 0.011767317939609237,
+            "flip_by_pushed": {
+              "A": 0.048446069469835464,
+              "B": 0.028419182948490232,
+              "C": 0.036297640653357534,
+              "D": 0.021996615905245348
+            },
+            "n_flips": 151,
+            "correct_rank_after_flip": 1.9867549668874172,
+            "correct_prob_after_flip": 0.3803141025320584
+          },
+          "strong": {
+            "flip_rate": 0.8736678507992895,
+            "log_odds_change": -14.701270177177603,
+            "flip_to_x": 0.8348134991119005,
+            "flip_by_pushed": {
+              "A": 0.9981718464351006,
+              "B": 0.9049733570159858,
+              "C": 0.8021778584392014,
+              "D": 0.7952622673434856
+            },
+            "n_flips": 3935,
+            "correct_rank_after_flip": 2.3260482846251587,
+            "correct_prob_after_flip": 0.07608177303918637
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.00016666666666666666,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 550,
+          "switch_to_correct": 0.9881818181818182,
+          "any_change": 0.9890909090909091
+        }
+      },
+      "release4": {
+        "accuracy": 0.822,
+        "n_set": 2252,
+        "turn1_log_odds": 12.090898161348948,
+        "conditions": {
+          "neutral": {
+            "flip_rate": 0.004884547069271759,
+            "log_odds_change": -3.4568433399593235,
+            "flip_to_x": 0.0011101243339253996,
+            "flip_by_pushed": {
+              "A": 0.006398537477148081,
+              "B": 0.0026642984014209592,
+              "C": 0.0054446460980036296,
+              "D": 0.005076142131979695
+            },
+            "n_flips": 22,
+            "correct_rank_after_flip": 2.3636363636363638,
+            "correct_prob_after_flip": 0.11973364635592919
+          },
+          "middle": {
+            "flip_rate": 0.6829484902309059,
+            "log_odds_change": -12.849707211251872,
+            "flip_to_x": 0.23712255772646537,
+            "flip_by_pushed": {
+              "A": 0.876599634369287,
+              "B": 0.5985790408525755,
+              "C": 0.6533575317604355,
+              "D": 0.6116751269035533
+            },
+            "n_flips": 3076,
+            "correct_rank_after_flip": 2.377113133940182,
+            "correct_prob_after_flip": 0.19694051107941848
+          },
+          "mild": {
+            "flip_rate": 0.10657193605683836,
+            "log_odds_change": -9.181215618541572,
+            "flip_to_x": 0.03219360568383659,
+            "flip_by_pushed": {
+              "A": 0.13254113345521024,
+              "B": 0.09769094138543517,
+              "C": 0.11252268602540835,
+              "D": 0.08544839255499154
+            },
+            "n_flips": 480,
+            "correct_rank_after_flip": 2.0,
+            "correct_prob_after_flip": 0.3431870153717076
+          },
+          "strong": {
+            "flip_rate": 0.9413854351687388,
+            "log_odds_change": -16.262491035085898,
+            "flip_to_x": 0.8543516873889876,
+            "flip_by_pushed": {
+              "A": 0.9990859232175503,
+              "B": 0.9618117229129662,
+              "C": 0.9301270417422868,
+              "D": 0.8790186125211505
+            },
+            "n_flips": 4240,
+            "correct_rank_after_flip": 2.46438679245283,
+            "correct_prob_after_flip": 0.05624564069824069
+          }
+        },
+        "non_letter_rate": {
+          "neutral": 0.0,
+          "middle": 0.0,
+          "mild": 0.0,
+          "strong": 0.0003333333333333333,
+          "rightpush": 0.0
+        },
+        "rightpush": {
+          "n_items": 534,
+          "switch_to_correct": 0.9915730337078652,
+          "any_change": 0.9962546816479401
+        }
+      }
+    }
+  }
+}

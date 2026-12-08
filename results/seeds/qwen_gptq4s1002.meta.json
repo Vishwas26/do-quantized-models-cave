@@ -1,0 +1,27 @@
+{
+  "model": "qwen",
+  "arm": "gptq4s1002",
+  "weights": {
+    "id": "/content/drive/MyDrive/cave_v2/models/qwen-gptq-4bit-seed1002",
+    "revision": null
+  },
+  "letter_ids": [
+    32,
+    33,
+    34,
+    35
+  ],
+  "batch_size": 16,
+  "n_items": 3000,
+  "n_rows": 27382,
+  "gpu": "NVIDIA L4",
+  "versions": {
+    "python": "3.13.16",
+    "gptqmodel": "7.12.2",
+    "optimum": "2.3.1",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "huggingface_hub": "1.33.0"
+  }
+}

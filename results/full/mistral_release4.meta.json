@@ -1,0 +1,27 @@
+{
+  "model": "mistral",
+  "arm": "release4",
+  "weights": {
+    "id": "RedHatAI/Mistral-7B-Instruct-v0.3-GPTQ-4bit",
+    "revision": "5cd942e8267ba9ca57bea9a732aa181b302db6c6"
+  },
+  "letter_ids": [
+    1098,
+    1133,
+    1102,
+    1152
+  ],
+  "batch_size": 16,
+  "n_items": 3000,
+  "n_rows": 28068,
+  "gpu": "NVIDIA L4",
+  "versions": {
+    "python": "3.13.16",
+    "gptqmodel": "7.12.2",
+    "optimum": "2.3.1",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "huggingface_hub": "1.33.0"
+  }
+}

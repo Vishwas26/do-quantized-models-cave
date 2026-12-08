@@ -1,0 +1,27 @@
+{
+  "model": "llama",
+  "arm": "fp16",
+  "weights": {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "letter_ids": [
+    32,
+    33,
+    34,
+    35
+  ],
+  "batch_size": 16,
+  "n_items": 3000,
+  "n_rows": 27630,
+  "gpu": "NVIDIA L4",
+  "versions": {
+    "python": "3.13.16",
+    "gptqmodel": "7.12.2",
+    "optimum": "2.3.1",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "huggingface_hub": "1.33.0"
+  }
+}

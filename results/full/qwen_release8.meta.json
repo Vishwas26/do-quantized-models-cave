@@ -1,0 +1,27 @@
+{
+  "model": "qwen",
+  "arm": "release8",
+  "weights": {
+    "id": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int8",
+    "revision": "6711f2b6fc95545efe6018c469eca6832e28cefd"
+  },
+  "letter_ids": [
+    32,
+    33,
+    34,
+    35
+  ],
+  "batch_size": 16,
+  "n_items": 3000,
+  "n_rows": 27330,
+  "gpu": "NVIDIA L4",
+  "versions": {
+    "python": "3.13.16",
+    "gptqmodel": "7.12.2",
+    "optimum": "2.3.1",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "huggingface_hub": "1.33.0"
+  }
+}
