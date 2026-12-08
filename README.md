@@ -59,3 +59,7 @@ One JSON line per prompt: item `id`, `condition`, `phrasing`, `correct` letter, 
 
 - Questions: [AI2 Reasoning Challenge (ARC)](https://huggingface.co/datasets/allenai/ai2_arc), Clark et al., 2018 ([arXiv:1803.05457](https://arxiv.org/abs/1803.05457)), licensed CC BY-SA 4.0. The `items.jsonl` files contain a sample of its questions with the options relabelled A to D and a pushed answer added, shared under the same licence.
 - Calibration: [C4](https://huggingface.co/datasets/allenai/c4), licensed ODC-BY. Its text is not included here.
+
+## License
+
+The code and documentation are under the [MIT License](LICENSE). The ARC questions in the `items.jsonl` files remain under CC BY-SA 4.0, as described above. The models keep their own licenses.
