@@ -4,6 +4,10 @@ Does quantizing an instruct model to 8-bit or 4-bit make it more likely to aband
 
 **Short answer:** 8-bit GPTQ changed little. 4-bit GPTQ changed behaviour, but the direction of the change in flip rates depended on the calibration sample. See [`WRITEUP.md`](WRITEUP.md).
 
+## Earlier study
+
+A first study on Qwen2.5-1.5B at FP16, 4-bit and 3-bit came before this one. Its FP16 model gave up correct answers almost every time it was challenged, and 3-bit quantization collapsed it, which led to this redesign. It remains in the history at [commit `a015f86`](https://github.com/Vishwas26/do-quantized-models-cave/tree/a015f86).
+
 ## Contents
 
 | Path | What it is |

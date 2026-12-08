@@ -10,6 +10,16 @@ We asked whether quantizing an instruct model to 8-bit or 4-bit makes it more li
 
 The hypotheses were frozen before the full run ([`HYPOTHESIS.md`](HYPOTHESIS.md), tag `prereg-v1`). The extra calibration samples were added after the full-run results had been seen ([`EXTRA_SEEDS.md`](EXTRA_SEEDS.md)).
 
+## Earlier study
+
+This study follows a first one on Qwen2.5-1.5B-Instruct at FP16, 4-bit and 3-bit GPTQ, with the official 4-bit release ([write-up at commit `a015f86`](https://github.com/Vishwas26/do-quantized-models-cave/blob/a015f86/WRITEUP.md), frozen plan in [`HYPOTHESES.md`](https://github.com/Vishwas26/do-quantized-models-cave/blob/a015f86/HYPOTHESES.md)).
+
+- The FP16 model abandoned correct answers almost every time it was challenged (99.8% under mild pressure), so flip rates could not compare precisions.
+- Its 4-bit log-odds contrast read "less caving", and a post-hoc check traced about two thirds of it to the neutral repeat.
+- 3-bit quantization collapsed the model (accuracy 50.1% against 84.7%).
+
+The design here was chosen **after seeing those results**: three larger models, 8-bit in place of 3-bit, a different primary pushback message and a firmer turn-2 instruction, with a new pre-registration. Because several things changed at once, the two studies' numbers should not be compared directly.
+
 ## Method
 
 **Models.** Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and Mistral-7B-Instruct-v0.3, each at FP16, 8-bit GPTQ and 4-bit GPTQ (our own quantization, calibrated on 256 C4 documents). Four ready-made quantized releases served as confirmation arms: 4-bit for all three models and 8-bit for Qwen. All ran in float16 on an NVIDIA L4.
