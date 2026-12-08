@@ -1,0 +1,4 @@
+# Analysis needs no GPU. Versions are recorded in the report.
+numpy
+statsmodels
+PyYAML
